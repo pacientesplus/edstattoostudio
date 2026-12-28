@@ -31,6 +31,7 @@ MAPS_REVIEWS = "https://www.google.com/maps/search/?api=1&query=EDS%20Tattoo%20S
 MAPS_PLACE = "https://www.google.com/maps?cid=9678313438379951723"  # la misma ficha, dirección corta para los datos de Google
 GEO = (-34.6014242, -58.3738692)  # punto del estudio en su ficha de Google
 INSTAGRAM = "https://www.instagram.com/edstattoostudio1/"
+FACEBOOK = "https://www.facebook.com/edstattoostudio1"
 YOUTUBE = "https://www.youtube.com/@EduardoGomezR"
 # Cantidad de reseñas que muestra la ficha de Google. Es el único lugar donde se cambia: sale en los cuatro idiomas.
 REVIEWS = 238  # visto el 28/12/2026
@@ -639,7 +640,7 @@ def ld_json(path_url, lang=None, assets=None, name=None, crumbs=None, cover=None
          "hasMap": MAPS_PLACE,
          "knowsLanguage": ["es", "en", "pt"],
          "openingHoursSpecification": OPENING_HOURS,
-         "sameAs": [INSTAGRAM, YOUTUBE, MAPS_PLACE]},
+         "sameAs": [INSTAGRAM, FACEBOOK, YOUTUBE, MAPS_PLACE]},
     ]
     if lang:
         page = {"@type": "WebPage", "@id": SITE + path_url + "#page", "url": SITE + path_url,
@@ -698,6 +699,7 @@ def foot(lang):
 <span>{esc(t["place.hours"])}</span>
 <a href="{WA_URL}" target="_blank" rel="noopener">WhatsApp {PHONE_LABEL}</a>
 <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @edstattoostudio1</a>
+<a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>
 {pages}<nav aria-label="{esc(t["nav.lang"])}"><a href="/{lang}/{PRIVACY_SLUG[lang]}/">{esc(t["foot.privacy"])}</a><button type="button" class="linkish" data-cookie-settings>Cookies</button>{others}</nav>
 {bg_credit(lang)}
 </footer>
@@ -845,7 +847,8 @@ def block_html(i, b, lang, assets):
         values = [f'<a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["place.addr"])}</a>',
                   esc(t["place.hours"]) + ". " + esc(u["facts.by"]),
                   f'<a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_LABEL}</a>', esc(u["facts.langs"]),
-                  f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">@edstattoostudio1</a>']
+                  f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">@edstattoostudio1</a>',
+                  f'<a href="{FACEBOOK}" target="_blank" rel="noopener">facebook.com/edstattoostudio1</a>']
         inner = '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in zip(u["facts"], values)) + "</dl>"
     else:  # reviews
         inner = '<div class="quotes">' + "".join(

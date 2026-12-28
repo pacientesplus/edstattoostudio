@@ -248,9 +248,9 @@ REVIEWS_QUOTED = {
 
 UI = {
     "es": {"home": "Inicio", "more.h2": "Conocé más", "more.sub": "Trabajos por estilo y lo que conviene saber antes de venir.",
-           "facts": ["Dirección", "Horario", "WhatsApp", "Idiomas", "Instagram"], "facts.langs": "Español, inglés y portugués",
+           "facts": ["Dirección", "Horario", "WhatsApp", "Idiomas", "Instagram", "Facebook"], "facts.langs": "Español, inglés y portugués",
            "facts.by": "Con turno.", "reviews.src": "reseña en Google", "crumbs": "Ruta", "pages": "Páginas"},
     "en": {"home": "Home", "more.h2": "More about our work", "more.sub": "Pieces by style, and what's useful to know before you come.",
-           "facts": ["Address", "Hours", "WhatsApp", "Languages", "Instagram"], "facts.langs": "English, Spanish and Portuguese",
+           "facts": ["Address", "Hours", "WhatsApp", "Languages", "Instagram", "Facebook"], "facts.langs": "English, Spanish and Portuguese",
            "facts.by": "By appointment.", "reviews.src": "review on Google", "crumbs": "Breadcrumb", "pages": "Pages"},
 }
