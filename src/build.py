@@ -1051,7 +1051,10 @@ HEADERS = """/*
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
-"""
+
+https://edstattoostudio.pages.dev/*
+  X-Robots-Tag: noindex
+"""  # la copia que Cloudflare publica en pages.dev no tiene que competir en Google con edstattoostudio.com
 
 REDIRECTS = """/privacy /en/privacy/ 301
 /privacidad /es/privacidad/ 301
