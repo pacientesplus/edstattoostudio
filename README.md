@@ -12,7 +12,7 @@ Página de EDS Tattoo Studio (San Martín 569, Microcentro, Buenos Aires) en cas
 
 ## Reglas que cumple (Google y estándares)
 
-- Una dirección por idioma (`/es/`, `/pt/`, `/en/`, `/de/`) con el texto en el HTML y `hreflang` entre todas. La portada `/` redirige con 301 a `/es/` igual para todos (`functions/index.js`, conserva el `?gclid=`), y `x-default` apunta a `/es/`. No se adivina el idioma por el navegador. Arriba de cada página, la barra de idiomas con los nombres completos: Español · English · Português · Deutsch.
+- Una dirección por idioma (`/es/`, `/pt/`, `/en/`, `/de/`) con el texto en el HTML y `hreflang` entre todas. La portada `/` abre en el idioma del navegador (302 en `functions/index.js`, conserva el `?gclid=`): español, inglés, portugués o alemán; inglés si no tenemos el suyo, y español para los buscadores, que no dicen idioma. Si la persona elige un idioma a mano, se recuerda. `x-default` apunta a `/en/`. Las direcciones de cada idioma no redirigen nunca; a quien llega a una en otro idioma se le ofrece el suyo con un aviso (`src/site.js`). Arriba de cada página, la barra de idiomas con los nombres completos: Español · English · Português · Deutsch.
 - Título, descripción, canonical, Open Graph y datos estructurados (`TattooParlor`, `WebSite`) en cada página.
 - `sitemap.xml` con las alternativas por idioma, `robots.txt`, página 404 sin indexar.
 - Favicon en múltiplos de 48 px, ícono para celular e imagen para compartir (`src/make_brand.py`).

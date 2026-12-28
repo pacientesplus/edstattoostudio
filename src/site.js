@@ -160,6 +160,55 @@
     b.addEventListener("click", showConsent);
   });
 
+  /* Idioma. La portada (/) ya abre en el idioma del teléfono (functions/index.js). Acá:
+     1) si la persona elige un idioma a mano, se recuerda y manda sobre lo demás;
+     2) si llegó por un enlace a una página en otro idioma, se le ofrece el suyo sin moverla de donde está
+        (Google pide no redirigir las direcciones de cada idioma). */
+  const LANG_HINT = {
+    es: { go: "Ver en español", close: "Cerrar" },
+    en: { go: "View in English", close: "Close" },
+    pt: { go: "Ver em português", close: "Fechar", only: "Esta página está em espanhol e em inglês.", inEn: "Ler em inglês", home: "Início em português" },
+    de: { go: "Auf Deutsch ansehen", close: "Schließen", only: "Diese Seite gibt es auf Spanisch und Englisch.", inEn: "Auf Englisch lesen", home: "Startseite auf Deutsch" }
+  };
+  const rememberLang = (l) => { document.cookie = "eds_lang=" + l + "; path=/; max-age=31536000; samesite=lax" + (location.protocol === "https:" ? "; secure" : ""); };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[hreflang]");
+    if (a && LANG_HINT[a.hreflang] && a.getAttribute("href").startsWith("/")) rememberLang(a.hreflang);
+  });
+  (function offerLang() {
+    const nav = document.querySelector(".langs");
+    if (!nav || /(?:^|; )eds_lang=/.test(document.cookie) || store.get("eds_lang_hint")) return;
+    const here = (document.documentElement.lang || "").slice(0, 2).toLowerCase();
+    const wanted = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+      .map((l) => l.slice(0, 2).toLowerCase()).find((l) => LANG_HINT[l]) || "en";
+    if (!LANG_HINT[here] || wanted === here) return;
+    const to = (l) => nav.querySelector('a[hreflang="' + l + '"]');
+    const target = to(wanted);
+    if (!target) return;
+    const L = LANG_HINT[wanted];
+    const box = el("div", "lang-hint");
+    box.lang = wanted;
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", target.textContent);
+    const link = (l, text) => { const a = el("a"); a.href = to(l).getAttribute("href"); a.hreflang = l; a.textContent = text; return a; };
+    if ("home" in target.dataset) {
+      const p = el("span");
+      p.textContent = L.only;
+      box.append(p);
+      if (here !== "en") box.append(link("en", L.inEn));
+      box.append(link(wanted, L.home));
+    } else {
+      box.append(link(wanted, L.go));
+    }
+    const x = el("button", "lang-hint-x");
+    x.type = "button";
+    x.textContent = "×";
+    x.setAttribute("aria-label", L.close);
+    x.addEventListener("click", () => { store.set("eds_lang_hint", "1"); box.remove(); });
+    box.append(x);
+    document.body.appendChild(box);
+  })();
+
   /* Lo que sigue es solo para las páginas de cada idioma */
   const cfgEl = $("eds-page");
   if (!cfgEl) return;

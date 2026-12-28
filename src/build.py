@@ -415,7 +415,7 @@ RUNTIME_KEYS = [k for k in T["es"] if k.startswith(("err.", "msg.", "done.", "re
 PRIVACY = {
     "es": {
         "title": "Política de privacidad",
-        "updated": "Actualizada el 22 de octubre de 2026",
+        "updated": "Actualizada el 28 de diciembre de 2026",
         "body": [
             ("Quién es el responsable", ["EDS Tattoo Studio, San Martín 569, Microcentro, Ciudad Autónoma de Buenos Aires, Argentina. WhatsApp: " + PHONE_LABEL + "."]),
             ("Qué datos se piden y para qué", ["Cuando usás el formulario se piden una corta descripción de lo que te querés hacer, el tamaño aproximado, si vivís en Buenos Aires o estás de visita, y tu número de WhatsApp. Se usan para responderte y coordinar el tatuaje. Darlos es voluntario; sin el número de WhatsApp no te podemos responder."]),
@@ -427,12 +427,12 @@ PRIVACY = {
                 "Estos proveedores pueden tratar datos fuera de Argentina."]),
             ("Cuánto tiempo se guardan", ["Mientras sean necesarios para responderte, coordinar el tatuaje y medir los anuncios. Podés pedir que los borremos cuando quieras."]),
             ("Tus derechos", ["Podés pedir acceso, corrección, actualización o eliminación de tus datos escribiendo al WhatsApp de arriba. Tenés derecho a acceder a ellos en forma gratuita cada seis meses, salvo que acredites un interés legítimo para hacerlo antes (artículo 14, inciso 3, de la Ley 25.326). La Agencia de Acceso a la Información Pública, como órgano de control de la Ley 25.326, atiende las denuncias y reclamos de quienes vean afectados sus derechos por incumplimiento de las normas de protección de datos personales."]),
-            ("Cookies", ["La página usa Google Analytics, para saber cuántas personas la visitan, y Google Ads, para saber qué anuncios traen consultas. Las dos herramientas usan cookies de Google. Si estás en Europa, el Reino Unido o Suiza, no se activan hasta que las aceptes en el aviso. Estés donde estés, podés aceptarlas o rechazarlas y cambiar tu elección cuando quieras desde el enlace «Cookies» al pie de cada página. La página guarda en tu navegador tu elección y el identificador del clic de Google.", "Cómo usa Google la información de los sitios que usan sus servicios: https://policies.google.com/technologies/partner-sites"]),
+            ("Cookies", ["La página usa Google Analytics, para saber cuántas personas la visitan, y Google Ads, para saber qué anuncios traen consultas. Las dos herramientas usan cookies de Google. Si estás en Europa, el Reino Unido o Suiza, no se activan hasta que las aceptes en el aviso. Estés donde estés, podés aceptarlas o rechazarlas y cambiar tu elección cuando quieras desde el enlace «Cookies» al pie de cada página. La página guarda en tu navegador tu elección, el idioma que elijas y el identificador del clic de Google.", "Cómo usa Google la información de los sitios que usan sus servicios: https://policies.google.com/technologies/partner-sites"]),
         ],
     },
     "pt": {
         "title": "Política de privacidade",
-        "updated": "Atualizada em 22 de outubro de 2026",
+        "updated": "Atualizada em 28 de dezembro de 2026",
         "body": [
             ("Quem é o responsável", ["EDS Tattoo Studio, San Martín 569, Microcentro, Cidade Autônoma de Buenos Aires, Argentina. WhatsApp: " + PHONE_LABEL + "."]),
             ("Quais dados pedimos e para quê", ["Quando você usa o formulário, pedimos uma breve descrição do que você quer fazer, o tamanho aproximado, se mora em Buenos Aires ou está de visita, e seu número de WhatsApp. Usamos esses dados para te responder e combinar a tatuagem. Informá-los é voluntário; sem o número de WhatsApp não conseguimos te responder."]),
@@ -444,12 +444,12 @@ PRIVACY = {
                 "Esses fornecedores podem tratar dados fora da Argentina."]),
             ("Por quanto tempo guardamos", ["Enquanto forem necessários para te responder, combinar a tatuagem e medir os anúncios. Você pode pedir que os apaguemos quando quiser."]),
             ("Seus direitos", ["Você pode pedir acesso, correção, atualização ou exclusão dos seus dados pelo WhatsApp acima. Você tem direito de acessá-los gratuitamente a cada seis meses, salvo se comprovar um interesse legítimo para fazê-lo antes (artigo 14, inciso 3, da Lei 25.326 da Argentina). A Agencia de Acceso a la Información Pública, como órgão de controle da Lei 25.326, recebe denúncias e reclamações de quem tiver seus direitos afetados pelo descumprimento das normas de proteção de dados pessoais."]),
-            ("Cookies", ["A página usa o Google Analytics, para saber quantas pessoas a visitam, e o Google Ads, para saber quais anúncios trazem contatos. As duas ferramentas usam cookies do Google. Se você está na Europa, no Reino Unido ou na Suíça, elas só são ativadas depois que você as aceitar no aviso. Esteja onde estiver, você pode aceitá-las ou recusá-las e mudar sua escolha quando quiser pelo link «Cookies» no rodapé de cada página. A página guarda no seu navegador a sua escolha e o identificador do clique do Google.", "Como o Google usa as informações de sites que usam seus serviços: https://policies.google.com/technologies/partner-sites"]),
+            ("Cookies", ["A página usa o Google Analytics, para saber quantas pessoas a visitam, e o Google Ads, para saber quais anúncios trazem contatos. As duas ferramentas usam cookies do Google. Se você está na Europa, no Reino Unido ou na Suíça, elas só são ativadas depois que você as aceitar no aviso. Esteja onde estiver, você pode aceitá-las ou recusá-las e mudar sua escolha quando quiser pelo link «Cookies» no rodapé de cada página. A página guarda no seu navegador a sua escolha, o idioma que você escolher e o identificador do clique do Google.", "Como o Google usa as informações de sites que usam seus serviços: https://policies.google.com/technologies/partner-sites"]),
         ],
     },
     "en": {
         "title": "Privacy policy",
-        "updated": "Updated October 22, 2026",
+        "updated": "Updated December 28, 2026",
         "body": [
             ("Who is responsible", ["EDS Tattoo Studio, San Martín 569, Microcentro, City of Buenos Aires, Argentina. WhatsApp: " + PHONE_LABEL + "."]),
             ("What we ask for and why", ["When you use the form we ask for a short description of what you want, the approximate size, whether you live in Buenos Aires or are visiting, and your WhatsApp number. We use them to reply to you and arrange your tattoo. Giving them is voluntary; without your WhatsApp number we can't reply."]),
@@ -461,12 +461,12 @@ PRIVACY = {
                 "These providers may process data outside Argentina."]),
             ("How long we keep it", ["As long as it's needed to reply to you, arrange your tattoo and measure the ads. You can ask us to delete it at any time."]),
             ("Your rights", ["You can ask to access, correct, update or delete your data by writing to the WhatsApp above. You have the right to access it free of charge every six months, unless you show a legitimate interest in doing so sooner (Article 14, section 3, of Argentina's Law 25,326). The Agencia de Acceso a la Información Pública, as the authority in charge of Law 25,326, handles complaints from anyone whose rights are affected by a breach of the personal data protection rules."]),
-            ("Cookies", ["The page uses Google Analytics, to know how many people visit it, and Google Ads, to know which ads bring inquiries. Both use Google cookies. If you are in Europe, the United Kingdom or Switzerland, they stay off until you accept them in the notice. Wherever you are, you can accept or reject them and change your choice at any time with the “Cookies” link at the bottom of every page. The page stores your choice and the Google click identifier in your browser.", "How Google uses information from sites that use its services: https://policies.google.com/technologies/partner-sites"]),
+            ("Cookies", ["The page uses Google Analytics, to know how many people visit it, and Google Ads, to know which ads bring inquiries. Both use Google cookies. If you are in Europe, the United Kingdom or Switzerland, they stay off until you accept them in the notice. Wherever you are, you can accept or reject them and change your choice at any time with the “Cookies” link at the bottom of every page. The page stores your choice, the language you pick and the Google click identifier in your browser.", "How Google uses information from sites that use its services: https://policies.google.com/technologies/partner-sites"]),
         ],
     },
     "de": {
         "title": "Datenschutzerklärung",
-        "updated": "Aktualisiert am 22. Oktober 2026",
+        "updated": "Aktualisiert am 28. Dezember 2026",
         "body": [
             ("Verantwortlich", ["EDS Tattoo Studio, San Martín 569, Microcentro, Stadt Buenos Aires, Argentinien. WhatsApp: " + PHONE_LABEL + "."]),
             ("Welche Daten wir abfragen und wofür", ["Wenn du das Formular nutzt, fragen wir nach einer kurzen Beschreibung deines Wunschtattoos, der ungefähren Größe, ob du in Buenos Aires wohnst oder zu Besuch bist, und deiner WhatsApp-Nummer. Wir nutzen diese Daten, um dir zu antworten und dein Tattoo zu planen. Die Angaben sind freiwillig; ohne WhatsApp-Nummer können wir dir nicht antworten."]),
@@ -478,7 +478,7 @@ PRIVACY = {
                 "Diese Anbieter können Daten außerhalb Argentiniens verarbeiten."]),
             ("Wie lange wir Daten speichern", ["So lange, wie es nötig ist, um dir zu antworten, dein Tattoo zu planen und die Anzeigen zu messen. Du kannst jederzeit verlangen, dass wir sie löschen."]),
             ("Deine Rechte", ["Du kannst über das WhatsApp oben Auskunft, Berichtigung, Aktualisierung oder Löschung deiner Daten verlangen. Du hast das Recht, alle sechs Monate kostenlos Auskunft zu erhalten, sofern du kein berechtigtes Interesse an einer früheren Auskunft nachweist (Artikel 14, Absatz 3 des argentinischen Gesetzes 25.326). Die Agencia de Acceso a la Información Pública ist als Aufsichtsbehörde für das Gesetz 25.326 für Beschwerden zuständig, wenn Rechte durch Verstöße gegen den Datenschutz verletzt werden."]),
-            ("Cookies", ["Die Seite nutzt Google Analytics, um zu wissen, wie viele Menschen sie besuchen, und Google Ads, um zu wissen, welche Anzeigen Anfragen bringen. Beide verwenden Cookies von Google. Wenn du in Europa, im Vereinigten Königreich oder in der Schweiz bist, bleiben sie aus, bis du sie im Hinweis akzeptierst. Egal wo du bist, kannst du sie annehmen oder ablehnen und deine Wahl jederzeit über den Link „Cookies“ unten auf jeder Seite ändern. Die Seite speichert deine Wahl und die Google-Klickkennung in deinem Browser.", "Wie Google Informationen von Websites nutzt, die seine Dienste verwenden: https://policies.google.com/technologies/partner-sites"]),
+            ("Cookies", ["Die Seite nutzt Google Analytics, um zu wissen, wie viele Menschen sie besuchen, und Google Ads, um zu wissen, welche Anzeigen Anfragen bringen. Beide verwenden Cookies von Google. Wenn du in Europa, im Vereinigten Königreich oder in der Schweiz bist, bleiben sie aus, bis du sie im Hinweis akzeptierst. Egal wo du bist, kannst du sie annehmen oder ablehnen und deine Wahl jederzeit über den Link „Cookies“ unten auf jeder Seite ändern. Die Seite speichert deine Wahl, die von dir gewählte Sprache und die Google-Klickkennung in deinem Browser.", "Wie Google Informationen von Websites nutzt, die seine Dienste verwenden: https://policies.google.com/technologies/partner-sites"]),
         ],
     },
 }
@@ -665,7 +665,9 @@ def langs_nav(lang, paths):
     items = []
     for l in NAV_ORDER:
         cur = ' aria-current="page"' if l == lang else ""
-        items.append(f'<a href="{paths[l]}" hreflang="{l}" lang="{HTML_LANG[l]}"{cur}>{LANG_NAME[l]}</a>')
+        # data-home: esta página no existe en ese idioma y el enlace lleva a su portada (lo usa el aviso de idioma de site.js)
+        away = " data-home" if paths[l] == "/%s/" % l != paths["es"].replace("/es/", "/%s/" % l, 1) else ""
+        items.append(f'<a href="{paths[l]}" hreflang="{l}" lang="{HTML_LANG[l]}"{cur}{away}>{LANG_NAME[l]}</a>')
     return f'<nav class="langs" aria-label="{esc(t["nav.lang"])}">' + "".join(items) + "</nav>"
 
 
@@ -899,8 +901,8 @@ def home_page(lang, assets):
     t = T[lang]
     path = "/%s/" % lang
     paths = {l: "/%s/" % l for l in LANGS}
-    # x-default es /es/: la portada (/) ya no es una página, redirige ahí
-    alternates = [(l, "/%s/" % l) for l in LANGS] + [("x-default", "/es/")]
+    # x-default es /en/: a quien no lee ninguno de los cuatro idiomas le toca el inglés, igual que en la portada (/)
+    alternates = [(l, "/%s/" % l) for l in LANGS] + [("x-default", "/en/")]
     extra = hero_preload(assets) + ld_json(path, lang, assets, cover=assets["img"][HERO["file"]]["url"])
     # Carrusel de trabajos: arriba de todo; la primera foto es la de portada (se precarga, cuenta para el LCP)
     shots = [HERO] + WORKS
@@ -1019,7 +1021,7 @@ def not_found_page(assets):
 # ---------- site files ----------
 def sitemap(assets):
     works = [w["file"] for w in [HERO] + WORKS]
-    groups = [({l: "/%s/" % l for l in LANGS}, "es", works)]
+    groups = [({l: "/%s/" % l for l in LANGS}, "en", works)]
     for k, p in PAGES.items():
         files = [p["hero"]] + [f for b in p["es"]["blocks"] if b[0] == "gallery" for f in b[3]]
         groups.append(({l: page_path(k, l) for l in PAGE_LANGS}, "en", files))
@@ -1069,7 +1071,7 @@ Sitemap: %s/sitemap.xml
 """ % SITE
 
 MANIFEST = json.dumps({
-    "name": BRAND, "short_name": "EDS Tattoo", "start_url": "/es/", "display": "browser",
+    "name": BRAND, "short_name": "EDS Tattoo", "start_url": "/", "display": "browser",
     "background_color": "#FCFCFE", "theme_color": "#000000",
     "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}],
