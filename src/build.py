@@ -110,7 +110,7 @@ MORE_WORKS = [
     {"file": "icaro-espalda.webp", "pos": "50% 50%", "focus": "52% 36%", "cap": {"es": "Ícaro, Memento mori y Memento vivere, espalda", "en": "Icarus, Memento mori and Memento vivere, back"}},
     {"file": "jinete-antebrazo.webp", "pos": "50% 50%", "focus": "50% 45%", "cap": {"es": "Jinete a caballo, antebrazo", "en": "Horse rider, forearm"}},
     {"file": "mariposa-monarca.webp", "pos": "50% 50%", "focus": "53% 48%", "cap": {"es": "Mariposa monarca en negro y gris, antebrazo", "en": "Monarch butterfly in black and grey, forearm"}},
-    {"file": "sello-proceso.webp", "pos": "50% 50%", "focus": "35% 55%", "cap": {"es": "Tatuando el borde de una estampilla", "en": "Tattooing the outline of a postage stamp"}},
+    {"file": "sello-proceso.webp", "process": True, "pos": "50% 50%", "focus": "35% 55%", "cap": {"es": "Tatuando el borde de una estampilla", "en": "Tattooing the outline of a postage stamp"}},
 ]
 SHOTS = {w["file"]: w for w in [HERO] + WORKS + MORE_WORKS}
 
@@ -711,7 +711,7 @@ def chips(name, items):
 
 def photo(item, lang, assets, cls, eager=False, sizes=HERO_SIZES, loupe=True, full=None):
     im = assets["img"][item["file"]]
-    alt = ALT_PREFIX[lang] + item["cap"][lang]
+    alt = item["cap"][lang] if item.get("process") else ALT_PREFIX[lang] + item["cap"][lang]
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     if im.get("srcset"):
         load += f' srcset="{im["srcset"]}" sizes="{sizes}"'

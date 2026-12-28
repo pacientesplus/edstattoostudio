@@ -212,7 +212,7 @@ PAGES = {
                 ("text", "Si querés tapar un tatuaje", [
                     "Mandanos por WhatsApp una foto del tatuaje actual, de frente y con buena luz, y contanos qué te gustaría en su lugar. Una cobertura depende mucho de lo que ya hay en la piel, y con la foto podemos decirte qué es posible."]),
                 ("text", "Nuestras dos especialidades", [
-                    "En [fine line](page:fineline) vas a ver línea de cerca y qué diseños le quedan bien. En [realismo black and gray](page:blackgrey) te contamos qué foto llevar para un retrato. Y si venís de otra ciudad u otro país, mirá [cómo tatuarte de viaje](page:viaje)."]),
+                    "En [fine line](page:fineline) vas a ver el trazo de cerca y qué diseños le quedan bien. En [realismo black and gray](page:blackgrey) te contamos qué foto llevar para un retrato. Y si venís de otra ciudad u otro país, mirá [cómo tatuarte de viaje](page:viaje)."]),
                 ("reviews", "Lo que escriben en Google"),
             ],
         },
