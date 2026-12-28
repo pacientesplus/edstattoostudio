@@ -111,10 +111,10 @@
 
   /* Aviso de cookies */
   const CONSENT_TEXT = {
-    es: { msg: "Uso cookies de Google Analytics y Google Ads para saber cuánta gente visita la página y qué anuncios traen consultas.", more: "Más información", yes: "Aceptar", no: "Rechazar", label: "Cookies", path: "/es/privacidad/" },
-    pt: { msg: "Uso cookies do Google Analytics e do Google Ads para saber quantas pessoas visitam a página e quais anúncios trazem contatos.", more: "Saiba mais", yes: "Aceitar", no: "Recusar", label: "Cookies", path: "/pt/privacidade/" },
-    en: { msg: "I use Google Analytics and Google Ads cookies to know how many people visit this page and which ads bring inquiries.", more: "Learn more", yes: "Accept", no: "Reject", label: "Cookies", path: "/en/privacy/" },
-    de: { msg: "Ich nutze Cookies von Google Analytics und Google Ads, um zu wissen, wie viele Menschen die Seite besuchen und welche Anzeigen Anfragen bringen.", more: "Mehr erfahren", yes: "Akzeptieren", no: "Ablehnen", label: "Cookies", path: "/de/datenschutz/" }
+    es: { msg: "Usamos cookies de Google Analytics y Google Ads para saber cuánta gente visita la página y qué anuncios traen consultas.", more: "Más información", yes: "Aceptar", no: "Rechazar", label: "Cookies", path: "/es/privacidad/" },
+    pt: { msg: "Usamos cookies do Google Analytics e do Google Ads para saber quantas pessoas visitam a página e quais anúncios trazem contatos.", more: "Saiba mais", yes: "Aceitar", no: "Recusar", label: "Cookies", path: "/pt/privacidade/" },
+    en: { msg: "We use Google Analytics and Google Ads cookies to know how many people visit this page and which ads bring inquiries.", more: "Learn more", yes: "Accept", no: "Reject", label: "Cookies", path: "/en/privacy/" },
+    de: { msg: "Wir nutzen Cookies von Google Analytics und Google Ads, um zu wissen, wie viele Menschen die Seite besuchen und welche Anzeigen Anfragen bringen.", more: "Mehr erfahren", yes: "Akzeptieren", no: "Ablehnen", label: "Cookies", path: "/de/datenschutz/" }
   };
   function setConsent(on) {
     store.set("eds_consent", on ? "granted" : "denied");

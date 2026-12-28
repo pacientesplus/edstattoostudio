@@ -10,8 +10,10 @@ import hashlib
 import html
 import json
 import os
+import re
 import shutil
-from datetime import date
+
+from paginas import PAGE_LANGS, PAGES, REVIEWS_QUOTED, UI
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(SRC)
@@ -26,7 +28,13 @@ STREET = "San Martín 569"
 PLACE_ID = "ChIJSbT071_LvJURa8aGV8tGUIY"  # ficha de EDS Tattoo Studio en Google Maps
 MAPS_DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=EDS%20Tattoo%20Studio&destination_place_id=" + PLACE_ID
 MAPS_REVIEWS = "https://www.google.com/maps/search/?api=1&query=EDS%20Tattoo%20Studio&query_place_id=" + PLACE_ID
-TODAY = date.today().isoformat()
+MAPS_PLACE = "https://www.google.com/maps?cid=9678313438379951723"  # la misma ficha, dirección corta para los datos de Google
+GEO = (-34.6014242, -58.3738692)  # punto del estudio en su ficha de Google
+INSTAGRAM = "https://www.instagram.com/edstattoostudio1/"
+YOUTUBE = "https://www.youtube.com/@EduardoGomezR"
+# Cantidad de reseñas que muestra la ficha de Google. Es el único lugar donde se cambia: sale en los cuatro idiomas.
+REVIEWS = 238  # visto el 28/12/2026
+LASTMOD = "2026-12-28"  # cambiarla cuando cambie el contenido (no en cada armado): Google la compara con la página
 
 LANGS = ["es", "pt", "en", "de"]
 HTML_LANG = {"es": "es-AR", "pt": "pt-BR", "en": "en", "de": "de"}
@@ -49,6 +57,9 @@ BG_CREDIT = {
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
 }
 HERO_SIZES = "(min-width: 900px) 440px, 84vw"  # ancho de una foto del carrusel
+GRID_SIZES = "(min-width: 1080px) 340px, (min-width: 720px) 31vw, 46vw"  # foto en grilla de 2 o 3 columnas
+COVER_SIZES = "(min-width: 1080px) 520px, (min-width: 900px) 48vw, 92vw"  # foto grande de cada página por tema
+IMG_WIDTHS = [400, 680, 900]  # tamaños chicos de cada foto; el teléfono baja solo el que necesita
 WEB_FONTS = ["montserrat-latin-400-normal.woff2", "montserrat-latin-500-normal.woff2", "montserrat-latin-600-normal.woff2",
              "OFL-Montserrat.txt"]
 
@@ -62,14 +73,18 @@ def header_logo():
     return svg.replace("<svg ", '<svg class="logo" focusable="false" ', 1)
 
 
-def hero_preload(assets):
-    im = assets["img"][HERO["file"]]
+def hero_preload(assets, file=None, sizes=HERO_SIZES):
+    im = assets["img"][file or HERO["file"]]
     return (f'<link rel="preload" as="image" href="{im["url"]}" imagesrcset="{im["srcset"]}" '
-            f'imagesizes="{HERO_SIZES}" fetchpriority="high">\n')
+            f'imagesizes="{sizes}" fetchpriority="high">\n')
 
 HERO = {"file": "sol-omoplato.webp", "pos": "50% 58%", "focus": "48% 56%",
         "cap": {"es": "Sol de Mayo, omóplato", "pt": "Sol argentino, omoplata", "en": "Argentine sun, shoulder blade", "de": "Argentinische Sonne, Schulterblatt"}}
 WORKS = [
+    {"file": "retrato-realismo.webp", "pos": "50% 40%", "focus": "30% 41%", "cap": {"es": "Retrato en negro y gris, antebrazo", "pt": "Retrato em preto e cinza, antebraço", "en": "Black and grey portrait, forearm", "de": "Porträt in Black-and-Grey, Unterarm"}},
+    {"file": "estrellas-columna.webp", "pos": "50% 45%", "focus": "46% 42%", "cap": {"es": "Estrellas en línea fina, columna", "pt": "Estrelas em linha fina, coluna", "en": "Fine line stars, spine", "de": "Fine-Line-Sterne, Wirbelsäule"}},
+    {"file": "samurai-realismo.webp", "pos": "50% 45%", "focus": "68% 62%", "cap": {"es": "Máscara de samurái, realismo black and gray, brazo", "pt": "Máscara de samurai, realismo black and gray, braço", "en": "Samurai mask, black and grey realism, arm", "de": "Samurai-Maske, Black-and-Grey-Realismus, Arm"}},
+    {"file": "alas-espada.webp", "pos": "50% 45%", "focus": "50% 52%", "cap": {"es": "Espada con alas en línea fina, espalda", "pt": "Espada com asas em linha fina, costas", "en": "Fine line winged sword, back", "de": "Geflügeltes Schwert in Fine Line, Rücken"}},
     {"file": "maradona-realismo.webp", "pos": "50% 50%", "focus": "52% 36%", "cap": {"es": "Diego Maradona, realismo black and gray", "pt": "Diego Maradona, realismo black and gray", "en": "Diego Maradona, black and grey realism", "de": "Diego Maradona, Black-and-Grey-Realismus"}},
     {"file": "espalda-rama.webp", "pos": "50% 45%", "focus": "36% 32%", "cap": {"es": "Rama y frase, espalda", "pt": "Galho e frase, costas", "en": "Branch and script, back", "de": "Zweig und Schriftzug, Rücken"}},
     {"file": "corazon-linea.webp", "pos": "58% 52%", "focus": "60% 56%", "cap": {"es": "Corazón de una sola línea, antebrazo", "pt": "Coração de uma linha só, antebraço", "en": "Single-line heart, forearm", "de": "Herz aus einer einzigen Linie, Unterarm"}},
@@ -86,6 +101,18 @@ WORKS = [
     {"file": "nombres-cruz.webp", "pos": "55% 45%", "focus": "56% 48%", "cap": {"es": "Nombres con cruz, antebrazo", "pt": "Nomes com cruz, antebraço", "en": "Names with cross, forearm", "de": "Namen mit Kreuz, Unterarm"}},
     {"file": "nombre-rosa.webp", "pos": "50% 55%", "focus": "33% 58%", "cap": {"es": "Nombre y rosa en línea roja", "pt": "Nome e rosa em linha vermelha", "en": "Name and rose in red line", "de": "Name und Rose in roter Linie"}},
 ]
+# Fotos que salen en las páginas por tema (src/paginas.py) y no en el carrusel de la portada
+MORE_WORKS = [
+    {"file": "sello-sol.webp", "pos": "50% 45%", "focus": "46% 47%", "cap": {"es": "Estampilla con el Sol de Mayo, brazo", "en": "Postage stamp with the Argentine sun, arm"}},
+    {"file": "mariposa-estrellas.webp", "pos": "50% 50%", "focus": "52% 52%", "cap": {"es": "Mariposa y estrellas, hombro", "en": "Butterfly and stars, shoulder"}},
+    {"file": "dragon-linea.webp", "pos": "50% 50%", "focus": "50% 32%", "cap": {"es": "Dragón de línea con nubes en rojo, brazo", "en": "Linework dragon with red clouds, arm"}},
+    {"file": "pensador-color.webp", "pos": "50% 50%", "focus": "44% 32%", "cap": {"es": "Escultura sobre un atardecer, color, brazo", "en": "Statue against a sunset, color, arm"}},
+    {"file": "icaro-espalda.webp", "pos": "50% 50%", "focus": "52% 36%", "cap": {"es": "Ícaro, Memento mori y Memento vivere, espalda", "en": "Icarus, Memento mori and Memento vivere, back"}},
+    {"file": "jinete-antebrazo.webp", "pos": "50% 50%", "focus": "50% 45%", "cap": {"es": "Jinete a caballo, antebrazo", "en": "Horse rider, forearm"}},
+    {"file": "mariposa-monarca.webp", "pos": "50% 50%", "focus": "53% 48%", "cap": {"es": "Mariposa monarca en negro y gris, antebrazo", "en": "Monarch butterfly in black and grey, forearm"}},
+    {"file": "sello-proceso.webp", "pos": "50% 50%", "focus": "35% 55%", "cap": {"es": "Tatuando el borde de una estampilla", "en": "Tattooing the outline of a postage stamp"}},
+]
+SHOTS = {w["file"]: w for w in [HERO] + WORKS + MORE_WORKS}
 
 T = {
     "es": {
@@ -94,13 +121,13 @@ T = {
         "cue.work": "Antes de elegirnos, chequeá nuestro trabajo",
         "cue.reviews": "Antes de elegirnos, chequeá nuestras reseñas",
         "meta.title": "Tatuajes fine line y realismo en Buenos Aires | EDS Tattoo Studio",
-        "meta.desc": "Estudio privado de tatuajes especializado en fine line y realismo black and gray, en Microcentro, Buenos Aires. 5,0 en Google con más de 250 reseñas. Contanos tu idea por WhatsApp.",
+        "meta.desc": "Estudio privado de tatuajes especializado en fine line y realismo black and gray, en Microcentro, Buenos Aires. 5,0 en Google con {REVIEWS} reseñas. Contanos tu idea por WhatsApp.",
         "og.alt": "Tatuaje fine line del Sol de Mayo en el omóplato",
         "skip": "Ir al formulario",
         "nav.lang": "Idioma",
         "hero.h1": "Fine line y realismo black and gray en el centro de Buenos Aires",
         "hero.lead": "Somos un estudio privado de tatuajes especializado en fine line y realismo black and gray: líneas finas y precisas, y retratos y figuras en negro y gris con el detalle de una foto. Estamos en San Martín 569, Microcentro, Buenos Aires.",
-        "hero.proof": "5,0 en Google, con más de 250 reseñas",
+        "hero.proof": "5,0 en Google, con {REVIEWS} reseñas",
         "hero.proofLink": "Leer reseñas",
         "hero.cta": "Contanos tu idea",
         "work.h2": "Trabajos",
@@ -109,7 +136,7 @@ T = {
         "car.next": "Foto siguiente",
         "car.hint": "Deslizá para ver más trabajos",
         "reviews.h2": "Reseñas",
-        "reviews.lead": "5,0 de 5 en Google, con más de 250 reseñas.",
+        "reviews.lead": "5,0 de 5 en Google, con {REVIEWS} reseñas.",
         "reviews.live": "{r} de 5 en Google, con {n} reseñas.",
         "reviews.order": "Google las ordena por relevancia.",
         "reviews.translated": "Traducida por Google",
@@ -148,6 +175,7 @@ T = {
         "done.copied": "Mensaje copiado",
         "place.h2": "Dónde estamos",
         "place.addr": "San Martín 569, Microcentro, Buenos Aires",
+        "place.hours": "Todos los días, de 10:00 a 20:30",
         "place.link": "Cómo llegar",
         "sticky": "Contanos tu idea",
         "foot.privacy": "Privacidad",
@@ -165,13 +193,13 @@ T = {
         "cue.work": "Antes de nos escolher, confira nosso trabalho",
         "cue.reviews": "Antes de nos escolher, confira nossas avaliações",
         "meta.title": "Tatuagem fine line e realismo em Buenos Aires | EDS Tattoo Studio",
-        "meta.desc": "Estúdio privado de tatuagem especializado em fine line e realismo black and gray, no Microcentro de Buenos Aires. Nota 5,0 no Google com mais de 250 avaliações. Conta sua ideia pelo WhatsApp.",
+        "meta.desc": "Estúdio privado de tatuagem especializado em fine line e realismo black and gray, no Microcentro de Buenos Aires. Nota 5,0 no Google com {REVIEWS} avaliações. Conta sua ideia pelo WhatsApp.",
         "og.alt": "Tatuagem fine line do sol argentino na omoplata",
         "skip": "Ir para o formulário",
         "nav.lang": "Idioma",
         "hero.h1": "Fine line e realismo black and gray no centro de Buenos Aires",
         "hero.lead": "Somos um estúdio privado de tatuagem especializado em fine line e realismo black and gray: linhas finas e precisas, e retratos e figuras em preto e cinza com detalhe de foto. Ficamos na San Martín 569, Microcentro, Buenos Aires.",
-        "hero.proof": "Nota 5,0 no Google, com mais de 250 avaliações",
+        "hero.proof": "Nota 5,0 no Google, com {REVIEWS} avaliações",
         "hero.proofLink": "Ler avaliações",
         "hero.cta": "Conta pra gente sua ideia",
         "work.h2": "Trabalhos",
@@ -180,7 +208,7 @@ T = {
         "car.next": "Próxima foto",
         "car.hint": "Deslize para ver mais trabalhos",
         "reviews.h2": "Avaliações",
-        "reviews.lead": "Nota 5,0 de 5 no Google, com mais de 250 avaliações.",
+        "reviews.lead": "Nota 5,0 de 5 no Google, com {REVIEWS} avaliações.",
         "reviews.live": "Nota {r} de 5 no Google, com {n} avaliações.",
         "reviews.order": "O Google ordena por relevância.",
         "reviews.translated": "Traduzida pelo Google",
@@ -219,6 +247,7 @@ T = {
         "done.copied": "Mensagem copiada",
         "place.h2": "Onde estamos",
         "place.addr": "San Martín 569, Microcentro, Buenos Aires",
+        "place.hours": "Todos os dias, das 10:00 às 20:30",
         "place.link": "Como chegar",
         "sticky": "Conta pra gente sua ideia",
         "foot.privacy": "Privacidade",
@@ -236,13 +265,13 @@ T = {
         "cue.work": "Before you choose us, check out our work",
         "cue.reviews": "Before you choose us, check our reviews",
         "meta.title": "Fine line & realism tattoos in Buenos Aires | EDS Tattoo Studio",
-        "meta.desc": "Private tattoo studio specializing in fine line and black and grey realism in downtown Buenos Aires. Rated 5.0 on Google from more than 250 reviews. Tell us your idea on WhatsApp.",
+        "meta.desc": "Private tattoo studio specializing in fine line and black and grey realism in downtown Buenos Aires. Rated 5.0 on Google from {REVIEWS} reviews. Tell us your idea on WhatsApp.",
         "og.alt": "Fine line tattoo of the Argentine sun on a shoulder blade",
         "skip": "Skip to the form",
         "nav.lang": "Language",
         "hero.h1": "Fine line and black and grey realism in downtown Buenos Aires",
         "hero.lead": "We're a private tattoo studio specializing in fine line and black and grey realism: fine, precise linework, and portraits and figures in black and grey with photographic detail. Find us at San Martín 569, Microcentro, Buenos Aires.",
-        "hero.proof": "Rated 5.0 on Google from more than 250 reviews",
+        "hero.proof": "Rated 5.0 on Google from {REVIEWS} reviews",
         "hero.proofLink": "Read reviews",
         "hero.cta": "Tell us your idea",
         "work.h2": "Work",
@@ -251,7 +280,7 @@ T = {
         "car.next": "Next photo",
         "car.hint": "Swipe to see more work",
         "reviews.h2": "Reviews",
-        "reviews.lead": "Rated 5.0 out of 5 on Google from more than 250 reviews.",
+        "reviews.lead": "Rated 5.0 out of 5 on Google from {REVIEWS} reviews.",
         "reviews.live": "Rated {r} out of 5 on Google from {n} reviews.",
         "reviews.order": "Google sorts them by relevance.",
         "reviews.translated": "Translated by Google",
@@ -290,6 +319,7 @@ T = {
         "done.copied": "Message copied",
         "place.h2": "Where to find us",
         "place.addr": "San Martín 569, Microcentro, Buenos Aires",
+        "place.hours": "Open every day, 10 am to 8:30 pm",
         "place.link": "Get directions",
         "sticky": "Tell us your idea",
         "foot.privacy": "Privacy",
@@ -307,13 +337,13 @@ T = {
         "cue.work": "Bevor du dich entscheidest, sieh dir unsere Arbeit an",
         "cue.reviews": "Bevor du dich entscheidest, lies unsere Bewertungen",
         "meta.title": "Fine-Line- und Realismus-Tattoos in Buenos Aires | EDS Tattoo Studio",
-        "meta.desc": "Privates Tattoo-Studio für Fine Line und Black-and-Grey-Realismus im Microcentro von Buenos Aires. 5,0 bei Google mit mehr als 250 Bewertungen. Erzähl uns deine Idee per WhatsApp.",
+        "meta.desc": "Privates Tattoo-Studio für Fine Line und Black-and-Grey-Realismus im Microcentro von Buenos Aires. 5,0 bei Google mit {REVIEWS} Bewertungen. Erzähl uns deine Idee per WhatsApp.",
         "og.alt": "Fine-Line-Tattoo der argentinischen Sonne auf dem Schulterblatt",
         "skip": "Zum Formular springen",
         "nav.lang": "Sprache",
         "hero.h1": "Fine Line und Black-and-Grey-Realismus im Zentrum von Buenos Aires",
         "hero.lead": "Wir sind ein privates Tattoo-Studio für Fine Line und Black-and-Grey-Realismus: feine, präzise Linien sowie Porträts und Motive in Schwarz und Grau mit fotografischer Detailtiefe. Du findest uns in der San Martín 569, Microcentro, Buenos Aires.",
-        "hero.proof": "5,0 bei Google mit mehr als 250 Bewertungen",
+        "hero.proof": "5,0 bei Google mit {REVIEWS} Bewertungen",
         "hero.proofLink": "Bewertungen lesen",
         "hero.cta": "Erzähl uns deine Idee",
         "work.h2": "Arbeiten",
@@ -322,7 +352,7 @@ T = {
         "car.next": "Nächstes Foto",
         "car.hint": "Wischen für mehr Arbeiten",
         "reviews.h2": "Bewertungen",
-        "reviews.lead": "5,0 von 5 bei Google mit mehr als 250 Bewertungen.",
+        "reviews.lead": "5,0 von 5 bei Google mit {REVIEWS} Bewertungen.",
         "reviews.live": "{r} von 5 bei Google mit {n} Bewertungen.",
         "reviews.order": "Google sortiert sie nach Relevanz.",
         "reviews.translated": "Von Google übersetzt",
@@ -361,6 +391,7 @@ T = {
         "done.copied": "Nachricht kopiert",
         "place.h2": "So findest du uns",
         "place.addr": "San Martín 569, Microcentro, Buenos Aires",
+        "place.hours": "Täglich von 10:00 bis 20:30 Uhr",
         "place.link": "Route anzeigen",
         "sticky": "Erzähl uns deine Idee",
         "foot.privacy": "Datenschutz",
@@ -373,6 +404,11 @@ T = {
         "stay": ["Ich wohne hier", "Ich bin zu Besuch"],
     },
 }
+
+for _t in T.values():
+    for _k, _v in _t.items():
+        if isinstance(_v, str):
+            _t[_k] = _v.replace("{REVIEWS}", str(REVIEWS))
 
 RUNTIME_KEYS = [k for k in T["es"] if k.startswith(("err.", "msg.", "done.", "reviews."))]
 
@@ -470,16 +506,26 @@ def write(rel, text):
 
 
 # ---------- assets ----------
+def min_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,])\s*", r"\1", css)  # no se tocan los espacios de calc() ni de los selectores
+    return css.replace(";}", "}").replace("../fonts/", "/assets/fonts/").strip()
+
+
 def build_assets():
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     a = {}
-    for kind, name, ext in [("css", "site", "css"), ("js", "site", "js")]:
+    for kind, name, ext in [("js", "site", "js")]:
         src = os.path.join(SRC, "%s.%s" % (name, ext))
         rel = "assets/%s/%s.%s.%s" % (kind, name, h8(src), ext)
         os.makedirs(os.path.join(OUT, os.path.dirname(rel)), exist_ok=True)
         shutil.copyfile(src, os.path.join(OUT, rel))
         a[kind] = "/" + rel
+    # Los estilos van dentro de cada página: un pedido menos antes de poder dibujar la pantalla
+    with open(os.path.join(SRC, "site.css"), encoding="utf-8") as f:
+        a["css"] = min_css(f.read())
     os.makedirs(os.path.join(OUT, "assets/fonts"))
     for n in WEB_FONTS:
         shutil.copyfile(os.path.join(SRC, "fonts", n), os.path.join(OUT, "assets/fonts", n))
@@ -493,16 +539,19 @@ def build_assets():
         shutil.copyfile(src, os.path.join(OUT, rel))
         w, h = Image.open(src).size
         a["img"][n] = {"url": "/" + rel, "w": w, "h": h}
-        if w > 720:
-            # versión chica para el celular: el carrusel muestra cada foto a unos 320-440 px de ancho,
-            # y la primera es lo primero que mide Google (LCP)
-            small = Image.open(src).convert("RGB")
-            small = small.resize((720, round(h * 720 / w)), Image.LANCZOS)
+        # versiones chicas: cada foto se ve a unos 180-440 px de ancho, y la primera es lo que mide Google (LCP)
+        srcset = []
+        for sw in IMG_WIDTHS:
+            if sw > w * 0.88:
+                continue
+            small = Image.open(src).convert("RGB").resize((sw, round(h * sw / w)), Image.LANCZOS)
             tmp = os.path.join(OUT, "assets/img/_tmp.webp")
-            small.save(tmp, "WEBP", quality=78, method=6)
-            rel_s = "assets/img/%s-720.%s%s" % (base, h8(tmp), ext)
+            small.save(tmp, "WEBP", quality=76, method=6)
+            rel_s = "assets/img/%s-%d.%s%s" % (base, sw, h8(tmp), ext)
             os.replace(tmp, os.path.join(OUT, rel_s))
-            a["img"][n]["srcset"] = "/%s 720w, /%s %dw" % (rel_s, rel, w)
+            srcset.append("/%s %dw" % (rel_s, sw))
+        if srcset:
+            a["img"][n]["srcset"] = ", ".join(srcset + ["/%s %dw" % (rel, w)])
     # Fondos, de la cúpula del Teatro Colón (ver BG_CREDIT); se difuminan acá, no en el teléfono.
     from PIL import ImageEnhance, ImageFilter
     colon = Image.open(os.path.join(SRC, "fondo", BG_PHOTO)).convert("RGB")
@@ -515,8 +564,8 @@ def build_assets():
         return "/" + rel
 
     # 1) parte oscura de arriba: apenas difuminada, se reconocen los palcos y el candelabro
-    band = colon.resize((720, round(colon.size[1] * 720 / colon.size[0])), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.6))
-    a["band"] = save_bg(ImageEnhance.Brightness(band).enhance(0.92), "fondo-arriba", 62)
+    band = colon.resize((600, round(colon.size[1] * 600 / colon.size[0])), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.35))
+    a["band"] = save_bg(ImageEnhance.Brightness(band).enhance(0.92), "fondo-arriba", 52)
     # 2) resto de la página: muy difuminada y con poco color, solo un velo dorado cálido (archivo de pocos KB)
     bg = colon.resize((48, round(colon.size[1] * 48 / colon.size[0])), Image.LANCZOS).filter(ImageFilter.GaussianBlur(4))
     bg = Image.blend(ImageEnhance.Color(bg).enhance(0.55), Image.new("RGB", bg.size, (214, 190, 160)), 0.3)
@@ -560,7 +609,7 @@ def head(lang_attr, title, desc, path, alternates, assets, og_locale, og_alt, ex
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-{extra}<link rel="stylesheet" href="{assets['css']}">
+{extra}<style>{assets['css']}</style>
 <style>:root{{--bg-photo:url("{assets['bg']}");--band-photo:url("{assets['band']}")}}</style>
 <script src="{assets['js']}" defer></script>
 </head>
@@ -574,24 +623,41 @@ OPENING_HOURS = [
 ]
 
 
-def ld_json(path_url, lang=None):
+def ld_json(path_url, lang=None, assets=None, name=None, crumbs=None, cover=None):
+    images = [SITE + "/og.jpg"]
+    if assets:
+        images += [SITE + assets["img"][f]["url"] for f in ("sol-omoplato.webp", "retrato-realismo.webp", "sello-proceso.webp")]
     graph = [
         {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": BRAND,
-         "inLanguage": ["es", "pt", "en", "de"]},
+         "inLanguage": ["es", "pt", "en", "de"], "publisher": {"@id": SITE + "/#studio"}},
         {"@type": "TattooParlor", "@id": SITE + "/#studio", "name": BRAND, "url": SITE + "/",
-         "image": SITE + "/og.jpg", "logo": SITE + "/logo-512.png", "telephone": PHONE_E164,
+         "image": images, "logo": SITE + "/logo-512.png", "telephone": PHONE_E164,
          "address": {"@type": "PostalAddress", "streetAddress": STREET, "postalCode": "C1004AAK",
                      "addressLocality": "Buenos Aires", "addressRegion": "Ciudad Autónoma de Buenos Aires",
                      "addressCountry": "AR"},
+         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
+         "hasMap": MAPS_PLACE,
+         "knowsLanguage": ["es", "en", "pt"],
          "openingHoursSpecification": OPENING_HOURS,
-         "sameAs": ["https://www.instagram.com/edstattoostudio1/", "https://www.youtube.com/@EduardoGomezR"]},
+         "sameAs": [INSTAGRAM, YOUTUBE, MAPS_PLACE]},
     ]
     if lang:
-        graph.append({"@type": "WebPage", "@id": SITE + path_url + "#page", "url": SITE + path_url,
-                      "name": T[lang]["meta.title"], "inLanguage": HTML_LANG[lang],
-                      "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#studio"}})
+        page = {"@type": "WebPage", "@id": SITE + path_url + "#page", "url": SITE + path_url,
+                "name": name or T[lang]["meta.title"], "inLanguage": HTML_LANG[lang],
+                "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#studio"}}
+        if cover:
+            page["primaryImageOfPage"] = {"@type": "ImageObject", "url": SITE + cover}
+        if crumbs:
+            page["breadcrumb"] = {"@id": SITE + path_url + "#ruta"}
+            graph.append({"@type": "BreadcrumbList", "@id": SITE + path_url + "#ruta", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + p} for i, (n, p) in enumerate(crumbs)]})
+        graph.append(page)
     data = {"@context": "https://schema.org", "@graph": graph}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+
+
+def page_path(key, lang):
+    return "/%s/%s/" % (lang, PAGES[key][lang]["slug"])
 
 
 def langs_nav(lang, paths):
@@ -620,11 +686,17 @@ def bg_credit(lang):
 def foot(lang):
     t = T[lang]
     others = "".join(f'<a href="/{l}/" hreflang="{l}" lang="{HTML_LANG[l]}">{LANG_NAME[l]}</a>' for l in NAV_ORDER)
+    pages = ""
+    if lang in PAGE_LANGS:
+        links = "".join(f'<a href="{page_path(k, lang)}">{esc(PAGES[k][lang]["nav"])}</a>' for k in PAGES)
+        pages = f'<nav aria-label="{esc(UI[lang]["pages"])}">{links}</nav>\n'
     return f"""<footer class="foot">
 <span>{BRAND}</span>
 <a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["place.addr"])}</a>
+<span>{esc(t["place.hours"])}</span>
 <a href="{WA_URL}" target="_blank" rel="noopener">WhatsApp {PHONE_LABEL}</a>
-<nav aria-label="{esc(t["nav.lang"])}"><a href="/{lang}/{PRIVACY_SLUG[lang]}/">{esc(t["foot.privacy"])}</a><button type="button" class="linkish" data-cookie-settings>Cookies</button>{others}</nav>
+<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @edstattoostudio1</a>
+{pages}<nav aria-label="{esc(t["nav.lang"])}"><a href="/{lang}/{PRIVACY_SLUG[lang]}/">{esc(t["foot.privacy"])}</a><button type="button" class="linkish" data-cookie-settings>Cookies</button>{others}</nav>
 {bg_credit(lang)}
 </footer>
 """
@@ -637,26 +709,199 @@ def chips(name, items):
     return "".join(out)
 
 
-def photo(item, lang, assets, cls, eager=False):
+def photo(item, lang, assets, cls, eager=False, sizes=HERO_SIZES, loupe=True, full=None):
     im = assets["img"][item["file"]]
     alt = ALT_PREFIX[lang] + item["cap"][lang]
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
     if im.get("srcset"):
-        load += f' srcset="{im["srcset"]}" sizes="{HERO_SIZES}"'
-        if item is HERO:
+        load += f' srcset="{im["srcset"]}" sizes="{sizes}"'
+        if item is HERO if full is None else full:
             load += f' data-full="{im["url"]}"'  # solo la de portada pasa la lupa a la foto grande
-    return (f'<img src="{im["url"]}" width="{im["w"]}" height="{im["h"]}" alt="{esc(alt)}" {load} style="object-position:{item["pos"]}">'
-            f'<span class="loupe" aria-hidden="true" style="background-position:{item["focus"]}"></span>')
+    tag = f'<img src="{im["url"]}" width="{im["w"]}" height="{im["h"]}" alt="{esc(alt)}" {load} style="object-position:{item["pos"]}">'
+    if loupe:
+        tag += f'<span class="loupe" aria-hidden="true" style="background-position:{item["focus"]}"></span>'
+    return tag
 
 
 # ---------- pages ----------
+def runtime_data(lang):
+    t = T[lang]
+    runtime = {"lang": lang, "locale": LOCALE[lang], "apiLang": API_LANG[lang],
+               "t": {k: t[k] for k in RUNTIME_KEYS},
+               "sizes": t["sizes"], "sizesEs": T["es"]["sizes"]}
+    return json.dumps(runtime, ensure_ascii=False).replace("</", "<\\/")
+
+
+def form_section(lang):
+    t = T[lang]
+    return f"""<section class="block" id="idea" aria-labelledby="h-form">
+<div class="block-head"><h2 id="h-form">{esc(t["form.h2"])}</h2><p class="sub">{esc(t["form.lead"])}</p></div>
+<div class="form-card">
+<form class="form" id="lead-form" novalidate>
+<div class="field">
+<label class="label" for="f-idea">{esc(t["f.idea"])}</label>
+<textarea class="input" id="f-idea" name="idea" rows="2" maxlength="300" placeholder="{esc(t["f.idea.ph"])}" aria-describedby="err-idea"></textarea>
+<p class="error" id="err-idea" hidden></p>
+</div>
+<fieldset aria-describedby="err-size"><legend>{esc(t["f.size"])}</legend><div class="chips">{chips("size", t["sizes"])}</div><p class="error" id="err-size" hidden></p></fieldset>
+<fieldset aria-describedby="err-stay"><legend>{esc(t["f.stay"])}</legend><div class="chips">{chips("stay", t["stay"])}</div><p class="error" id="err-stay" hidden></p></fieldset>
+<div class="field">
+<label class="label" for="f-phone">{esc(t["f.phone"])}</label>
+<input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{esc(t["f.phone.ph"])}" aria-describedby="err-phone">
+<p class="error" id="err-phone" hidden></p>
+</div>
+<div class="submit-row">
+<button class="btn btn-wa" type="submit" id="f-submit"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span>{esc(t["f.submit"])}</span></button>
+<p class="hint">{esc(t["f.privacy"])} <a href="/{lang}/{PRIVACY_SLUG[lang]}/">{esc(t["f.privacyLink"])}</a></p>
+</div>
+</form>
+<div class="done" id="done" hidden aria-live="polite">
+<h3>{esc(t["done.title"])}</h3>
+<p>{esc(t["done.text"])}</p>
+<p class="hint">{esc(t["done.code"])}: <span class="code" id="done-code"></span></p>
+<pre class="msg" id="done-msg"></pre>
+<div class="done-actions">
+<a class="btn" id="done-open" href="{WA_URL}" target="_blank" rel="noopener">{esc(t["done.open"])}</a>
+<button type="button" class="btn btn-line" id="done-copy">{esc(t["done.copy"])}</button>
+</div>
+</div>
+</div>
+</section>
+"""
+
+
+def place_section(lang):
+    t = T[lang]
+    return f"""<section class="block" id="donde" aria-labelledby="h-place">
+<div class="block-head"><h2 id="h-place">{esc(t["place.h2"])}</h2></div>
+<div class="place-card">
+<p class="big"><a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["place.addr"])}</a></p>
+<p class="sub">{esc(t["place.hours"])}</p>
+<div class="links"><a href="{esc(MAPS_DIRECTIONS)}" target="_blank" rel="noopener">{esc(t["place.link"])}</a></div>
+</div>
+</section>
+"""
+
+
+def tail(lang):
+    """Pie, barra fija del teléfono y datos para site.js"""
+    t = T[lang]
+    return f"""<div class="wrap">{foot(lang)}</div>
+<div class="sticky" id="sticky" hidden><a class="sticky-proof" href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> {esc(t["hero.proof"])}</a><a class="btn" href="#idea">{esc(t["sticky"])}</a></div>
+<script id="eds-page" type="application/json">{runtime_data(lang)}</script>
+</body>
+</html>
+"""
+
+
+def cards(lang, assets, skip=None):
+    """Tarjetas con foto que llevan a las páginas por tema"""
+    out = []
+    for k, p in PAGES.items():
+        if k == skip:
+            continue
+        shot = SHOTS[p["hero"]]
+        out.append(f'<li><a class="tile" href="{page_path(k, lang)}"><span class="work-photo">'
+                   f'{photo(shot, lang, assets, "work", sizes=GRID_SIZES, loupe=False, full=False)}</span>'
+                   f'<span class="tile-name">{esc(p[lang]["nav"])}</span><span class="tile-text">{esc(p[lang]["card"])}</span></a></li>')
+    return '<ul class="tiles">' + "\n".join(out) + "</ul>"
+
+
+def more_section(lang, assets):
+    if lang not in PAGE_LANGS:
+        return ""
+    u = UI[lang]
+    return f"""<section class="block" id="mas" aria-labelledby="h-more">
+<div class="block-head"><h2 id="h-more">{esc(u["more.h2"])}</h2><p class="sub">{esc(u["more.sub"])}</p></div>
+{cards(lang, assets)}
+</section>
+
+"""
+
+
+def rich(text, lang):
+    """Texto con enlaces a otras páginas: [palabras](page:clave)"""
+    return re.sub(r"\[([^\]]+)\]\(page:(\w+)\)", lambda m: f'<a href="{page_path(m.group(2), lang)}">{m.group(1)}</a>', esc(text, quote=False))
+
+
+def block_html(i, b, lang, assets):
+    t, u, kind, title = T[lang], UI[lang], b[0], b[1]
+    sub = f'<p class="sub">{rich(b[2], lang)}</p>' if kind == "gallery" else ""
+    if kind == "text":
+        inner = '<div class="copy">' + "".join(
+            "<ul>" + "".join(f"<li>{rich(x, lang)}</li>" for x in part) + "</ul>" if isinstance(part, list) else f"<p>{rich(part, lang)}</p>"
+            for part in b[2]) + "</div>"
+    elif kind == "gallery":
+        inner = '<div class="works">' + "\n".join(
+            f'<figure class="work"><div class="work-photo">{photo(SHOTS[f], lang, assets, "work", sizes=GRID_SIZES, loupe=False, full=False)}</div>'
+            f'<figcaption>{esc(SHOTS[f]["cap"][lang])}</figcaption></figure>' for f in b[3]) + "</div>"
+    elif kind == "steps":
+        inner = '<ol class="steps">' + "".join(f"<li><p>{esc(x)}</p></li>" for x in b[2]) + "</ol>"
+    elif kind == "faq":
+        inner = '<div class="faq">' + "".join(f"<div><h3>{esc(q)}</h3><p>{rich(a, lang)}</p></div>" for q, a in b[2]) + "</div>"
+    elif kind == "facts":
+        values = [f'<a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["place.addr"])}</a>',
+                  esc(t["place.hours"]) + ". " + esc(u["facts.by"]),
+                  f'<a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_LABEL}</a>', esc(u["facts.langs"]),
+                  f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">@edstattoostudio1</a>']
+        inner = '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in zip(u["facts"], values)) + "</dl>"
+    else:  # reviews
+        inner = '<div class="quotes">' + "".join(
+            f'<figure class="quote"><blockquote lang="{q["lang"]}"><p>{esc(q["text"], quote=False)}</p></blockquote>'
+            f'<figcaption>{esc(q["who"])}, {esc(u["reviews.src"])}</figcaption></figure>' for q in REVIEWS_QUOTED[lang]) + "</div>"
+        inner += f'<p class="links"><a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["reviews.link"])}</a></p>'
+    return f"""<section class="block" aria-labelledby="h-b{i}">
+<div class="block-head"><h2 id="h-b{i}">{esc(title)}</h2>{sub}</div>
+{inner}
+</section>
+"""
+
+
+def topic_page(key, lang, assets):
+    t, u, pg = T[lang], UI[lang], PAGES[key][lang]
+    path, home, cover = page_path(key, lang), "/%s/" % lang, SHOTS[PAGES[key]["hero"]]
+    # portugués y alemán no tienen esta página: la barra de idiomas lleva a su portada y no entran en hreflang
+    paths = {l: page_path(key, l) if l in PAGE_LANGS else "/%s/" % l for l in LANGS}
+    alternates = [(l, paths[l]) for l in PAGE_LANGS] + [("x-default", paths["en"])]
+    extra = hero_preload(assets, cover["file"], COVER_SIZES) + ld_json(
+        path, lang, assets, pg["title"], [(u["home"], home), (pg["nav"], path)], assets["img"][cover["file"]]["url"])
+    blocks = "\n".join(block_html(i, b, lang, assets) for i, b in enumerate(pg["blocks"]))
+    body = f"""<body>
+<a class="skip" href="#idea">{esc(t["skip"])}</a>
+<div class="band topic"><div class="wrap">
+{top(lang, paths, home)}
+<nav class="crumbs" aria-label="{esc(u["crumbs"])}"><a href="{home}">{esc(u["home"])}</a> <span aria-hidden="true">/</span> <span aria-current="page">{esc(pg["nav"])}</span></nav>
+<section class="hero" aria-labelledby="h-hero">
+<div class="hero-text">
+<p class="kicker">{esc(pg["kicker"])}</p>
+<h1 id="h-hero">{esc(pg["h1"])}</h1>
+<p class="lead">{esc(pg["lead"])}</p>
+<p class="proof"><span class="stars" aria-hidden="true">★★★★★</span><a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["hero.proof"])}</a></p>
+<a class="btn" id="hero-cta" href="#idea">{esc(t["hero.cta"])}</a>
+</div>
+<figure class="hero-photo" data-loupe>{photo(cover, lang, assets, "work", eager=True, sizes=COVER_SIZES, loupe=(key != "estudio"), full=(key != "estudio"))}</figure>
+</section>
+</div></div>
+<main id="inicio" class="wrap">
+{blocks}
+{form_section(lang)}
+{place_section(lang)}
+<section class="block" id="mas" aria-labelledby="h-more">
+<div class="block-head"><h2 id="h-more">{esc(u["more.h2"])}</h2></div>
+{cards(lang, assets, skip=key)}
+</section>
+</main>
+"""
+    return head(HTML_LANG[lang], pg["title"], pg["desc"], path, alternates, assets, OG_LOCALE[lang], t["og.alt"], extra) + body + tail(lang)
+
+
 def home_page(lang, assets):
     t = T[lang]
     path = "/%s/" % lang
     paths = {l: "/%s/" % l for l in LANGS}
     # x-default es /es/: la portada (/) ya no es una página, redirige ahí
     alternates = [(l, "/%s/" % l) for l in LANGS] + [("x-default", "/es/")]
-    extra = hero_preload(assets) + ld_json(path, lang)
+    extra = hero_preload(assets) + ld_json(path, lang, assets, cover=assets["img"][HERO["file"]]["url"])
     # Carrusel de trabajos: arriba de todo; la primera foto es la de portada (se precarga, cuenta para el LCP)
     shots = [HERO] + WORKS
     n = len(shots)
@@ -672,10 +917,6 @@ def home_page(lang, assets):
         f'<figure class="work"><div class="work-photo" data-loupe>{photo(w, lang, assets, "work")}</div>'
         f'<figcaption>{esc(w["cap"][lang])}</figcaption></figure></li>'
         for w in shots)
-    runtime = {"lang": lang, "locale": LOCALE[lang], "apiLang": API_LANG[lang],
-               "t": {k: t[k] for k in RUNTIME_KEYS},
-               "sizes": t["sizes"], "sizesEs": T["es"]["sizes"]}
-    runtime_json = json.dumps(runtime, ensure_ascii=False).replace("</", "<\\/")
     body = f"""<body>
 <a class="skip" href="#idea">{esc(t["skip"])}</a>
 <div class="band"><div class="wrap">
@@ -720,55 +961,10 @@ def home_page(lang, assets):
 </ol>
 </section>
 
-<section class="block" id="idea" aria-labelledby="h-form">
-<div class="block-head"><h2 id="h-form">{esc(t["form.h2"])}</h2><p class="sub">{esc(t["form.lead"])}</p></div>
-<div class="form-card">
-<form class="form" id="lead-form" novalidate>
-<div class="field">
-<label class="label" for="f-idea">{esc(t["f.idea"])}</label>
-<textarea class="input" id="f-idea" name="idea" rows="2" maxlength="300" placeholder="{esc(t["f.idea.ph"])}" aria-describedby="err-idea"></textarea>
-<p class="error" id="err-idea" hidden></p>
-</div>
-<fieldset aria-describedby="err-size"><legend>{esc(t["f.size"])}</legend><div class="chips">{chips("size", t["sizes"])}</div><p class="error" id="err-size" hidden></p></fieldset>
-<fieldset aria-describedby="err-stay"><legend>{esc(t["f.stay"])}</legend><div class="chips">{chips("stay", t["stay"])}</div><p class="error" id="err-stay" hidden></p></fieldset>
-<div class="field">
-<label class="label" for="f-phone">{esc(t["f.phone"])}</label>
-<input class="input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="{esc(t["f.phone.ph"])}" aria-describedby="err-phone">
-<p class="error" id="err-phone" hidden></p>
-</div>
-<div class="submit-row">
-<button class="btn btn-wa" type="submit" id="f-submit"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span>{esc(t["f.submit"])}</span></button>
-<p class="hint">{esc(t["f.privacy"])} <a href="/{lang}/{PRIVACY_SLUG[lang]}/">{esc(t["f.privacyLink"])}</a></p>
-</div>
-</form>
-<div class="done" id="done" hidden aria-live="polite">
-<h3>{esc(t["done.title"])}</h3>
-<p>{esc(t["done.text"])}</p>
-<p class="hint">{esc(t["done.code"])}: <span class="code" id="done-code"></span></p>
-<pre class="msg" id="done-msg"></pre>
-<div class="done-actions">
-<a class="btn" id="done-open" href="{WA_URL}" target="_blank" rel="noopener">{esc(t["done.open"])}</a>
-<button type="button" class="btn btn-line" id="done-copy">{esc(t["done.copy"])}</button>
-</div>
-</div>
-</div>
-</section>
-
-<section class="block" id="donde" aria-labelledby="h-place">
-<div class="block-head"><h2 id="h-place">{esc(t["place.h2"])}</h2></div>
-<div class="place-card">
-<p class="big"><a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["place.addr"])}</a></p>
-<div class="links"><a href="{esc(MAPS_DIRECTIONS)}" target="_blank" rel="noopener">{esc(t["place.link"])}</a></div>
-</div>
-</section>
-</main>
-<div class="wrap">{foot(lang)}</div>
-<div class="sticky" id="sticky" hidden><a class="sticky-proof" href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> {esc(t["hero.proof"])}</a><a class="btn" href="#idea">{esc(t["sticky"])}</a></div>
-<script id="eds-page" type="application/json">{runtime_json}</script>
-</body>
-</html>
+{more_section(lang, assets)}{form_section(lang)}
+{place_section(lang)}</main>
 """
-    return head(HTML_LANG[lang], t["meta.title"], t["meta.desc"], path, alternates, assets, OG_LOCALE[lang], t["og.alt"], extra) + body
+    return head(HTML_LANG[lang], t["meta.title"], t["meta.desc"], path, alternates, assets, OG_LOCALE[lang], t["og.alt"], extra) + body + tail(lang)
 
 
 def privacy_page(lang, assets):
@@ -821,20 +1017,26 @@ def not_found_page(assets):
 
 
 # ---------- site files ----------
-def sitemap():
-    groups = [{l: "/%s/" % l for l in LANGS}, {l: "/%s/%s/" % (l, PRIVACY_SLUG[l]) for l in LANGS}]
-    defaults = ["/es/", groups[1]["en"]]
+def sitemap(assets):
+    works = [w["file"] for w in [HERO] + WORKS]
+    groups = [({l: "/%s/" % l for l in LANGS}, "es", works)]
+    for k, p in PAGES.items():
+        files = [p["hero"]] + [f for b in p["es"]["blocks"] if b[0] == "gallery" for f in b[3]]
+        groups.append(({l: page_path(k, l) for l in PAGE_LANGS}, "en", files))
+    groups.append(({l: "/%s/%s/" % (l, PRIVACY_SLUG[l]) for l in LANGS}, "en", []))
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for g, xdef in zip(groups, defaults):
-        locs = list(g.values()) + ([xdef] if xdef not in g.values() else [])
-        for loc in locs:
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" '
+           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for g, xdef, files in groups:
+        for loc in g.values():
             out.append("  <url>")
             out.append("    <loc>%s%s</loc>" % (SITE, loc))
-            out.append("    <lastmod>%s</lastmod>" % TODAY)
-            for l in LANGS:
+            out.append("    <lastmod>%s</lastmod>" % LASTMOD)
+            for l in g:
                 out.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, SITE, g[l]))
-            out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, xdef))
+            out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, g[xdef]))
+            for f in dict.fromkeys(files):
+                out.append("    <image:image><image:loc>%s%s</image:loc></image:image>" % (SITE, assets["img"][f]["url"]))
             out.append("  </url>")
     out.append("</urlset>\n")
     return "\n".join(out)
@@ -876,8 +1078,11 @@ def main():
     for l in LANGS:
         write("%s/index.html" % l, home_page(l, assets))
         write("%s/%s/index.html" % (l, PRIVACY_SLUG[l]), privacy_page(l, assets))
+    for k in PAGES:
+        for l in PAGE_LANGS:
+            write("%s/%s/index.html" % (l, PAGES[k][l]["slug"]), topic_page(k, l, assets))
     write("404.html", not_found_page(assets))
-    write("sitemap.xml", sitemap())
+    write("sitemap.xml", sitemap(assets))
     write("robots.txt", ROBOTS)
     write("_headers", HEADERS)
     write("_redirects", REDIRECTS)

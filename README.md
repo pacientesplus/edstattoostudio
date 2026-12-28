@@ -5,6 +5,8 @@ Página de EDS Tattoo Studio (San Martín 569, Microcentro, Buenos Aires) en cas
 ## Cómo está armada
 
 - `src/` es lo que se edita: textos y fotos en `src/build.py`, estilos en `src/site.css`, comportamiento en `src/site.js`.
+- `src/paginas.py` tiene los textos de las páginas por tema (fine line, realismo black and gray, de viaje, el estudio), en español e inglés, con sus reglas arriba.
+- La cantidad de reseñas de Google se cambia en un solo lugar: `REVIEWS` en `src/build.py`. Al cambiar contenido, actualizar también `LASTMOD`.
 - `public/` es lo que se publica. Se genera con `python3 src/build.py` y no se edita a mano.
 - Cloudflare Pages publica la carpeta `public/` tal cual, sin paso de compilación.
 

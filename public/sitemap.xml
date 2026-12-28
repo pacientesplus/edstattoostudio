@@ -1,44 +1,236 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://edstattoostudio.com/es/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://edstattoostudio.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/es/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/retrato-realismo.894c3c7f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/estrellas-columna.23ed577e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/samurai-realismo.8f0acb5b.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/alas-espada.b57abe3c.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/espalda-rama.ee6c03a8.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazon-linea.91d4ab12.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/vitruvio-espalda.c6449f93.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposas-sombra.c5f5d729.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-mano.2df669f2.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/golondrinas-brazo.d8b61d28.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ramo-color.14a2b77e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/frase-pierna.78de51ad.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-violeta.3276448a.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ornamentos-dedos.f0be6ff0.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-corazon.1296f91f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazones-mano.5648e5be.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombres-cruz.baaa31b5.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-rosa.12617abc.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://edstattoostudio.com/pt/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://edstattoostudio.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/es/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/retrato-realismo.894c3c7f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/estrellas-columna.23ed577e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/samurai-realismo.8f0acb5b.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/alas-espada.b57abe3c.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/espalda-rama.ee6c03a8.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazon-linea.91d4ab12.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/vitruvio-espalda.c6449f93.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposas-sombra.c5f5d729.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-mano.2df669f2.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/golondrinas-brazo.d8b61d28.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ramo-color.14a2b77e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/frase-pierna.78de51ad.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-violeta.3276448a.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ornamentos-dedos.f0be6ff0.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-corazon.1296f91f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazones-mano.5648e5be.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombres-cruz.baaa31b5.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-rosa.12617abc.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://edstattoostudio.com/en/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://edstattoostudio.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/es/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/retrato-realismo.894c3c7f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/estrellas-columna.23ed577e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/samurai-realismo.8f0acb5b.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/alas-espada.b57abe3c.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/espalda-rama.ee6c03a8.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazon-linea.91d4ab12.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/vitruvio-espalda.c6449f93.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposas-sombra.c5f5d729.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-mano.2df669f2.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/golondrinas-brazo.d8b61d28.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ramo-color.14a2b77e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/frase-pierna.78de51ad.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-violeta.3276448a.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ornamentos-dedos.f0be6ff0.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-corazon.1296f91f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazones-mano.5648e5be.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombres-cruz.baaa31b5.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-rosa.12617abc.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://edstattoostudio.com/de/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://edstattoostudio.com/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/es/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/retrato-realismo.894c3c7f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/estrellas-columna.23ed577e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/samurai-realismo.8f0acb5b.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/alas-espada.b57abe3c.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/espalda-rama.ee6c03a8.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazon-linea.91d4ab12.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/vitruvio-espalda.c6449f93.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposas-sombra.c5f5d729.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-mano.2df669f2.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/golondrinas-brazo.d8b61d28.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ramo-color.14a2b77e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/frase-pierna.78de51ad.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-violeta.3276448a.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ornamentos-dedos.f0be6ff0.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-corazon.1296f91f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazones-mano.5648e5be.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombres-cruz.baaa31b5.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-rosa.12617abc.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/es/fine-line/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/fine-line/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/fine-line-tattoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/fine-line-tattoo/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/estrellas-columna.23ed577e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/alas-espada.b57abe3c.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sello-sol.ad85fb54.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-estrellas.3504028e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/dragon-linea.155f9967.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazon-linea.91d4ab12.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/en/fine-line-tattoo/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/fine-line/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/fine-line-tattoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/fine-line-tattoo/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/estrellas-columna.23ed577e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/alas-espada.b57abe3c.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sello-sol.ad85fb54.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-estrellas.3504028e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/dragon-linea.155f9967.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/corazon-linea.91d4ab12.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/es/realismo-black-and-gray/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/realismo-black-and-gray/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/black-and-grey-tattoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/black-and-grey-tattoo/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/retrato-realismo.894c3c7f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/samurai-realismo.8f0acb5b.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/icaro-espalda.e70f65ae.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/vitruvio-espalda.c6449f93.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/jinete-antebrazo.6ed5ea59.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-monarca.fe7ccd63.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/en/black-and-grey-tattoo/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/realismo-black-and-gray/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/black-and-grey-tattoo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/black-and-grey-tattoo/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/retrato-realismo.894c3c7f.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/samurai-realismo.8f0acb5b.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/icaro-espalda.e70f65ae.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/vitruvio-espalda.c6449f93.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/jinete-antebrazo.6ed5ea59.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-monarca.fe7ccd63.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/es/tatuarse-de-viaje/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/tatuarse-de-viaje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/tattoo-while-traveling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/tattoo-while-traveling/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-mano.2df669f2.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sello-sol.ad85fb54.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/golondrinas-brazo.d8b61d28.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/jinete-antebrazo.6ed5ea59.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-estrellas.3504028e.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/en/tattoo-while-traveling/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/tatuarse-de-viaje/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/tattoo-while-traveling/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/tattoo-while-traveling/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-mano.2df669f2.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sello-sol.ad85fb54.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/golondrinas-brazo.d8b61d28.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/maradona-realismo.ac2aca5d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/jinete-antebrazo.6ed5ea59.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sol-omoplato.5a6cb616.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-estrellas.3504028e.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/es/estudio/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/estudio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/studio/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sello-proceso.7975f56d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/pensador-color.7f3bf250.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ramo-color.14a2b77e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-violeta.3276448a.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ornamentos-dedos.f0be6ff0.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-rosa.12617abc.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombres-cruz.baaa31b5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://edstattoostudio.com/en/studio/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/estudio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://edstattoostudio.com/en/studio/"/>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/sello-proceso.7975f56d.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/pensador-color.7f3bf250.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ramo-color.14a2b77e.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/mariposa-violeta.3276448a.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/ornamentos-dedos.f0be6ff0.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombre-rosa.12617abc.webp</image:loc></image:image>
+    <image:image><image:loc>https://edstattoostudio.com/assets/img/nombres-cruz.baaa31b5.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://edstattoostudio.com/es/privacidad/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/privacidade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/privacy/"/>
@@ -47,7 +239,7 @@
   </url>
   <url>
     <loc>https://edstattoostudio.com/pt/privacidade/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/privacidade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/privacy/"/>
@@ -56,7 +248,7 @@
   </url>
   <url>
     <loc>https://edstattoostudio.com/en/privacy/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/privacidade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/privacy/"/>
@@ -65,7 +257,7 @@
   </url>
   <url>
     <loc>https://edstattoostudio.com/de/datenschutz/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://edstattoostudio.com/es/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://edstattoostudio.com/pt/privacidade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://edstattoostudio.com/en/privacy/"/>
