@@ -85,6 +85,9 @@
   /* Las etiquetas de Google solo corren en el dominio real: en las vistas previas (*.pages.dev) o en la PC
      una prueba del formulario no tiene que contar como consulta en Google Ads ni como visita en Analytics */
   const liveHost = /(^|\.)edstattoostudio\.com$/.test(location.hostname);
+  /* Muestra de una rama (algo.edstattoostudio.pages.dev): el formulario se puede probar entero, pero no
+     registra la consulta ni abre WhatsApp solo. En la web publicada no cambia nada. */
+  const isSample = /\.edstattoostudio\.pages\.dev$/.test(location.hostname);
   const tagIds = liveHost ? [CONFIG.analyticsId, CONFIG.googleAdsId].filter(Boolean) : [];
   const consentState = (on) => {
     const v = on ? "granted" : "denied";
@@ -293,12 +296,12 @@
       page: location.href,
       referrer: document.referrer
     };
-    if (CONFIG.leadEndpoint && navigator.sendBeacon) {
+    if (!isSample && CONFIG.leadEndpoint && navigator.sendBeacon) {
       try { navigator.sendBeacon(CONFIG.leadEndpoint, new Blob([JSON.stringify(lead)], { type: "text/plain;charset=UTF-8" })); } catch (err) { /* sin conexión al registro */ }
     }
 
     showDone(text, waUrl, ref);
-    if (window.top === window.self) setTimeout(() => { location.href = waUrl; }, 450);
+    if (!isSample && window.top === window.self) setTimeout(() => { location.href = waUrl; }, 450);
   }
 
   /* Reseñas reales de Google (Maps JavaScript API, clase Place). Se piden en vivo, sin guardarlas. */

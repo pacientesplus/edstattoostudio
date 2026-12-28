@@ -28,7 +28,7 @@ PAGES = {
                 ("gallery", "Trabajos de línea", "De un corazón hecho de un solo trazo a una pieza grande en la espalda.",
                  ["alas-espada.webp", "sello-sol.webp", "mariposa-estrellas.webp", "dragon-linea.webp", "corazon-linea.webp", "sol-omoplato.webp"]),
                 ("text", "Qué es el fine line", [
-                    "Es un tatuaje de trazos delgados, con poca sombra o ninguna. El dibujo se sostiene solo con la línea, así que no hay relleno que disimule un pulso irregular. Por eso conviene mirar los trabajos de cerca antes de elegir quién te tatúa: en la foto de arriba, el círculo muestra el trazo ampliado."]),
+                    "Es un tatuaje de trazos delgados, con poca sombra o ninguna. El dibujo se sostiene con la línea, y su calidad se nota de cerca, en la continuidad y la precisión de cada trazo. En la foto de arriba, el círculo te muestra uno ampliado."]),
                 ("text", "Qué diseños le quedan bien", [
                     ["Frases, nombres y fechas, en letra manuscrita o de imprenta.",
                      "Flores, ramas, mariposas y animales.",
@@ -56,7 +56,7 @@ PAGES = {
                 ("gallery", "Linework from the studio", "From a heart drawn in a single stroke to a large piece on the back.",
                  ["alas-espada.webp", "sello-sol.webp", "mariposa-estrellas.webp", "dragon-linea.webp", "corazon-linea.webp", "sol-omoplato.webp"]),
                 ("text", "What fine line means", [
-                    "A fine line tattoo is built from thin strokes with little or no shading. The line does all the work, so there's no fill to hide a shaky hand. That's why it's worth looking at an artist's work up close before you book. In the photo above, the circle magnifies the line."]),
+                    "A fine line tattoo is built from thin strokes with little or no shading. The line carries the whole design, and you can see its quality up close, in how steady and precise each stroke is. The circle in the photo above magnifies one for you."]),
                 ("text", "Designs that suit it", [
                     ["Words, names and dates, in handwriting or type.",
                      "Flowers, branches, butterflies and animals.",
@@ -89,7 +89,7 @@ PAGES = {
                 ("text", "Cómo se logra el gris", [
                     "Se trabaja con tinta negra en distintas diluciones: más cargada en las sombras, muy suave en los medios tonos. Las partes claras quedan casi sin tinta y ahí la luz la pone tu piel. Con esa diferencia se arma el volumen de una cara, una tela o una armadura sin usar colores."]),
                 ("text", "Qué foto sirve para un retrato", [
-                    "El tatuaje copia lo que se ve en la referencia, así que la foto decide buena parte del resultado. Buscá una con estas condiciones:",
+                    "Una buena referencia nos ayuda a conservar la expresión y los detalles cuando adaptamos el retrato a tu piel. Buscá una foto así:",
                     ["La cara nítida y grande, no recortada de una foto grupal.",
                      "Luz desde un costado, que marque sombras.",
                      "El archivo original y no una captura de pantalla, que pierde detalle.",
@@ -100,7 +100,7 @@ PAGES = {
                 ("faq", "Preguntas sobre realismo", [
                     ("¿Pueden unir varias imágenes en un diseño?", "Sí. La espalda de esta página junta las manos, un ojo, la figura de Ícaro y dos frases en una sola composición."),
                     ("¿Se termina en una sesión?", "Depende del tamaño y del detalle. Te lo decimos cuando vemos tu idea y la medida."),
-                    ("¿También hacen realismo a color?", "Hacemos color, y hay ejemplos en la página de [el estudio](page:estudio).")]),
+                    ("¿También hacen tatuajes a color?", "Sí, y hay ejemplos en la página de [el estudio](page:estudio).")]),
             ],
         },
         "en": {
@@ -118,7 +118,7 @@ PAGES = {
                 ("text", "Where the grey comes from", [
                     "The artist works with black ink at different dilutions, dense in the shadows and very soft in the midtones. The brightest areas get almost no ink, and your skin provides the light. That contrast is what gives a face, a piece of cloth or a suit of armor its volume without any color."]),
                 ("text", "The right photo for a portrait", [
-                    "A tattoo can only copy what the reference shows, so the photo decides much of the result. Look for one like this:",
+                    "A clear reference helps us keep the expression and the details as we adapt the portrait to your skin. Look for a photo like this:",
                     ["A sharp, large face, not one cropped from a group shot.",
                      "Light from one side, so there are real shadows.",
                      "The original file. A screenshot loses detail.",
@@ -141,9 +141,9 @@ PAGES = {
             "card": "Si estás de visita: cómo coordinar el turno con tus fechas.",
             "title": "Tatuarte de viaje en Buenos Aires | EDS Tattoo Studio",
             "desc": "¿Estás de visita en Buenos Aires y querés tatuarte? Estudio privado en Microcentro, abierto todos los días. Atendemos en español, inglés y portugués.",
-            "kicker": "De visita en Buenos Aires",
-            "h1": "Tatuarte de viaje en Buenos Aires",
-            "lead": "Escribinos antes de viajar o cuando ya estés acá. Con tu idea y tus fechas coordinamos el turno por WhatsApp.",
+            "kicker": "Tatuarte de viaje",
+            "h1": "¿De visita en Buenos Aires? Coordiná tu tatuaje",
+            "lead": "Escribinos antes de viajar o cuando ya estés acá. Con tu idea y tus fechas coordinamos el turno por WhatsApp, según disponibilidad.",
             "blocks": [
                 ("steps", "Cómo coordinarlo con tu viaje", [
                     "Mandanos la idea y la medida, desde cualquier país",
@@ -153,8 +153,8 @@ PAGES = {
                     "Mientras cicatriza, un tatuaje no debería ir a la pileta, al mar ni al sol directo. Si después de Buenos Aires seguís a la playa, a las cataratas o tenés un vuelo largo, contanos el recorrido y lo tenemos en cuenta para el turno.",
                     "Las indicaciones de cuidado te las damos en el estudio, para que las lleves con vos."]),
                 ("text", "Cerca de lo que vas a recorrer", [
-                    "Estamos en San Martín 569, en el Microcentro. La peatonal Florida está a una cuadra, las Galerías Pacífico a unos 300 metros, y el Obelisco y la Plaza de Mayo a menos de un kilómetro.",
-                    "Abrimos todos los días de 10:00 a 20:30, también sábados y domingos."]),
+                    "Estamos en San Martín 569, en el Microcentro. La peatonal Florida es la calle de al lado, y las Galerías Pacífico, el Obelisco y la Plaza de Mayo quedan cerca para ir caminando.",
+                    "Abrimos todos los días de 10:00 a 20:30, también sábados y domingos. Si venís en un feriado, confirmá el horario por WhatsApp."]),
                 ("gallery", "Un recuerdo que se queda", "El Sol de Mayo, un jinete, unas golondrinas. También puede ser una idea tuya que no tenga nada que ver con el viaje.",
                  ["sello-sol.webp", "golondrinas-brazo.webp", "maradona-realismo.webp", "jinete-antebrazo.webp", "sol-omoplato.webp", "mariposa-estrellas.webp"]),
                 ("faq", "Preguntas de quienes viajan", [
@@ -167,29 +167,29 @@ PAGES = {
         "en": {
             "slug": "tattoo-while-traveling",
             "nav": "Visiting Buenos Aires",
-            "card": "Here on a trip? How to fit your tattoo into your dates.",
+            "card": "Here on a trip? Plan your tattoo around your travel dates.",
             "title": "Get a tattoo while visiting Buenos Aires | EDS Tattoo Studio",
             "desc": "Visiting Buenos Aires and want a tattoo? Private, English-speaking studio in the city center, open every day. Send us your idea and your travel dates.",
             "kicker": "Visiting Buenos Aires",
             "h1": "Get a tattoo while visiting Buenos Aires",
-            "lead": "Write to us before you fly or once you're here. We speak English, and we'll set up your appointment on WhatsApp around your dates.",
+            "lead": "Message us before your trip or once you're here. We speak English, and we'll schedule your appointment on WhatsApp around your dates, subject to availability.",
             "blocks": [
                 ("steps", "Fitting it into your trip", [
                     "Send us your idea and the size, from any country",
                     "Tell us which days you'll be in the city",
                     "We agree on a day and time on WhatsApp"]),
                 ("text", "Pick the right day", [
-                    "While it heals, a tattoo should stay out of pools, the sea and direct sun. If you're heading to the beach, to Iguazú or onto a long flight after Buenos Aires, tell us your route and we'll keep it in mind when we book you in.",
+                    "While it heals, a tattoo should stay out of pools, the sea and direct sun. If you're heading to the beach, to Iguazú or onto a long flight after Buenos Aires, tell us your route and we'll keep it in mind when we schedule your appointment.",
                     "We'll give you the aftercare instructions at the studio, so you can take them with you."]),
                 ("text", "Close to where you'll be anyway", [
-                    "We're at San Martín 569, in the downtown area locals call Microcentro. The Florida pedestrian street is one block away, Galerías Pacífico is about 300 meters, and the Obelisco and Plaza de Mayo are both under a kilometer.",
-                    "We're open every day from 10 am to 8:30 pm, weekends included."]),
+                    "We're at San Martín 569, in the downtown area locals call Microcentro. Florida Street, the pedestrian shopping street, is the next street over, and Galerías Pacífico, the Obelisco and Plaza de Mayo are all within walking distance.",
+                    "We're open every day from 10 am to 8:30 pm, weekends included. If you're coming on a public holiday, check the hours with us on WhatsApp."]),
                 ("gallery", "A souvenir you keep", "The sun from the Argentine flag, a horse rider, a pair of swallows. Or an idea of yours that has nothing to do with the trip.",
                  ["sello-sol.webp", "golondrinas-brazo.webp", "maradona-realismo.webp", "jinete-antebrazo.webp", "sol-omoplato.webp", "mariposa-estrellas.webp"]),
                 ("faq", "Questions from travelers", [
                     ("Do you speak English?", "Yes. We also speak Spanish and Portuguese."),
                     ("Can I walk in?", "We're a private studio and work by appointment. Message us on WhatsApp before you come."),
-                    ("Can I write from a foreign number?", "Yes. In the form, enter your WhatsApp number with its country code, for example +1, +44 or +61."),
+                    ("Can I contact you from an international WhatsApp number?", "Yes. In the form, enter your WhatsApp number with its country code, for example +1, +44 or +61."),
                     ("Which styles do you do?", "We specialize in [fine line](page:fineline) and [black and grey realism](page:blackgrey).")]),
             ],
         },
@@ -200,11 +200,11 @@ PAGES = {
             "slug": "estudio",
             "nav": "El estudio",
             "card": "Dónde estamos, horario, idiomas, y otros estilos que hacemos.",
-            "title": "El estudio, en San Martín 569, Microcentro | EDS Tattoo Studio",
+            "title": "EDS Tattoo Studio en Microcentro | Ubicación y turnos",
             "desc": "EDS Tattoo Studio es un estudio privado de tatuajes en San Martín 569, Microcentro, Buenos Aires. Abierto todos los días de 10:00 a 20:30, con turno.",
-            "kicker": "San Martín 569",
-            "h1": "Un estudio privado de tatuajes en el centro",
-            "lead": "Trabajamos con turno, así que cuando llegás ya hablamos de tu idea. Nos especializamos en fine line y realismo, y también hacemos color y coberturas.",
+            "kicker": "Estudio privado · Microcentro",
+            "h1": "El estudio, en San Martín 569",
+            "lead": "Es un estudio privado y trabajamos con turno, así que cuando llegás ya hablamos de tu idea. Nos especializamos en fine line y realismo, y también hacemos color y coberturas.",
             "blocks": [
                 ("facts", "Datos del estudio"),
                 ("gallery", "Más allá del negro y gris", "Color, letras y detalles en manos y dedos: otra parte de lo que se hace en el estudio.",
@@ -220,11 +220,11 @@ PAGES = {
             "slug": "studio",
             "nav": "The studio",
             "card": "Where we are, hours, languages, and the other styles we do.",
-            "title": "The studio, at San Martín 569, Buenos Aires | EDS Tattoo Studio",
+            "title": "EDS Tattoo Studio, Microcentro | Location & appointments",
             "desc": "EDS Tattoo Studio is a private tattoo studio at San Martín 569, downtown Buenos Aires. Open every day from 10 am to 8:30 pm, by appointment.",
-            "kicker": "San Martín 569",
-            "h1": "A private tattoo studio in downtown Buenos Aires",
-            "lead": "We work by appointment, so by the time you arrive we've already talked through your idea. We specialize in fine line and realism, and we also do color and cover-ups.",
+            "kicker": "Private studio · Microcentro",
+            "h1": "The studio, at San Martín 569",
+            "lead": "We're a private studio and work by appointment, so by the time you arrive we've already talked through your idea. We specialize in fine line and realism, and we also do color and cover-ups.",
             "blocks": [
                 ("facts", "Studio details"),
                 ("gallery", "Beyond black and grey", "Color, lettering and small pieces on hands and fingers are part of what we do too.",
