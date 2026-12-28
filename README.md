@@ -52,4 +52,4 @@ Freno contra abuso: solo acepta envíos desde la web, valida código y teléfono
 
 ## Volver a la versión anterior
 
-La etiqueta `web-antes-2026-12-28` guarda la web tal como estaba antes de publicar las páginas por estilo (28/12/2026). Para volver: en Cloudflare Pages → Deployments, elegir el despliegue anterior → Rollback; o en Git, `git revert --no-edit web-antes-2026-12-28..main` y subir.
+El commit `f79a26b` es la web tal como estaba antes de publicar las páginas por estilo (28/12/2026). Para volver: en Cloudflare Pages → Deployments, elegir el despliegue de ese commit → Rollback; o en Git, `git revert --no-edit f79a26b..<último commit>` y subir.
