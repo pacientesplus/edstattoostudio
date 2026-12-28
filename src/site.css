@@ -382,6 +382,8 @@ textarea.input{min-height:72px;resize:vertical;line-height:1.5}
 
 /* páginas por tema (fine line, black and gray, de viaje, el estudio) */
 .topic{padding-bottom:clamp(40px, 7vw, 80px)}
+/* acá el texto va sobre el candelabro de la foto de fondo: un velo parejo para que se lea */
+.topic::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg, rgba(8,6,6,.45) 0%, rgba(8,6,6,.62) 100%)}
 .crumbs{font-size:.8125rem;color:var(--band-muted);margin-bottom:18px}
 .crumbs a{display:inline-block;padding-block:6px}
 .topic .hero-text{padding-top:0}
