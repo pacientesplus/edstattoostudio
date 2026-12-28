@@ -961,8 +961,8 @@ def home_page(lang, assets):
 </ol>
 </section>
 
-{more_section(lang, assets)}{form_section(lang)}
-{place_section(lang)}</main>
+{form_section(lang)}
+{more_section(lang, assets)}{place_section(lang)}</main>
 """
     return head(HTML_LANG[lang], t["meta.title"], t["meta.desc"], path, alternates, assets, OG_LOCALE[lang], t["og.alt"], extra) + body + tail(lang)
 
