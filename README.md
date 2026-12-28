@@ -49,3 +49,7 @@ Freno contra abuso: solo acepta envíos desde la web, valida código y teléfono
 - Secretos en Cloudflare Pages → Settings → Variables and secrets: `META_TOKEN` y `EDS_KEY`. Para cortar el acceso, cambiar `EDS_KEY`.
 - Freno en el código: bloquea `DELETE` y cambiar el estado a pausado, archivado o borrado. Eso lo hace Eduardo o se hace con su OK.
 - El token nunca vuelve en las respuestas (se borra de los enlaces de paginación).
+
+## Volver a la versión anterior
+
+La etiqueta `web-antes-2026-12-28` guarda la web tal como estaba antes de publicar las páginas por estilo (28/12/2026). Para volver: en Cloudflare Pages → Deployments, elegir el despliegue anterior → Rollback; o en Git, `git revert --no-edit web-antes-2026-12-28..main` y subir.
