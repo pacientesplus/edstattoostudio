@@ -13,7 +13,7 @@ import os
 import re
 import shutil
 
-from paginas import PAGE_LANGS, PAGES, REVIEWS_QUOTED, UI
+from paginas import PAGE_LANGS, PAGES, REVIEWS_QUOTED, REVIEWS_VIAJE, UI
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(SRC)
@@ -853,7 +853,7 @@ def block_html(i, b, lang, assets):
     else:  # reviews
         inner = '<div class="quotes">' + "".join(
             f'<figure class="quote"><blockquote lang="{q["lang"]}"><p>{esc(q["text"], quote=False)}</p></blockquote>'
-            f'<figcaption>{esc(q["who"])}, {esc(u["reviews.src"])}</figcaption></figure>' for q in REVIEWS_QUOTED[lang]) + "</div>"
+            f'<figcaption>{esc(q["who"])}, {esc(u["reviews.src"])}</figcaption></figure>' for q in (REVIEWS_VIAJE if len(b) > 2 else REVIEWS_QUOTED)[lang]) + "</div>"
         inner += f'<p class="links"><a href="{esc(MAPS_REVIEWS)}" target="_blank" rel="noopener">{esc(t["reviews.link"])}</a></p>'
     return f"""<section class="block" aria-labelledby="h-b{i}">
 <div class="block-head"><h2 id="h-b{i}">{esc(title)}</h2>{sub}</div>

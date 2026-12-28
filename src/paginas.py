@@ -7,7 +7,7 @@ Reglas para tocar estos textos:
 - Un enlace a otra página se escribe [texto](page:clave), con la clave de PAGES.
 
 Bloques: ("text", título, [párrafos o listas]), ("gallery", título, bajada, [fotos]),
-("steps", título, [pasos]), ("facts", título), ("reviews", título), ("faq", título, [(pregunta, respuesta)]).
+("steps", título, [pasos]), ("facts", título), ("reviews", título[, "viaje"]), ("faq", título, [(pregunta, respuesta)]).
 """
 
 PAGE_LANGS = ["es", "en"]
@@ -157,6 +157,7 @@ PAGES = {
                     "Abrimos todos los días de 10:00 a 20:30, también sábados y domingos. Si venís en un feriado, confirmá el horario por WhatsApp."]),
                 ("gallery", "Un recuerdo que se queda", "El Sol de Mayo, un jinete, unas golondrinas. También puede ser una idea tuya que no tenga nada que ver con el viaje.",
                  ["sello-sol.webp", "golondrinas-brazo.webp", "maradona-realismo.webp", "jinete-antebrazo.webp", "sol-omoplato.webp", "mariposa-estrellas.webp"]),
+                ("reviews", "Lo que escribió alguien que vino de visita", "viaje"),
                 ("faq", "Preguntas de quienes viajan", [
                     ("¿En qué idiomas atienden?", "En español, inglés y portugués."),
                     ("¿Puedo pasar sin turno?", "Es un estudio privado y trabajamos con turno. Escribinos por WhatsApp antes de venir."),
@@ -186,6 +187,7 @@ PAGES = {
                     "We're open every day from 10 am to 8:30 pm, weekends included. If you're coming on a public holiday, check the hours with us on WhatsApp."]),
                 ("gallery", "A souvenir you keep", "The sun from the Argentine flag, a horse rider, a pair of swallows. Or an idea of yours that has nothing to do with the trip.",
                  ["sello-sol.webp", "golondrinas-brazo.webp", "maradona-realismo.webp", "jinete-antebrazo.webp", "sol-omoplato.webp", "mariposa-estrellas.webp"]),
+                ("reviews", "What a visitor wrote on Google", "viaje"),
                 ("faq", "Questions from travelers", [
                     ("Do you speak English?", "Yes. We also speak Spanish and Portuguese."),
                     ("Can I walk in?", "We're a private studio and work by appointment. Message us on WhatsApp before you come."),
@@ -244,6 +246,12 @@ REVIEWS_QUOTED = {
     "es": [{"text": "Super profecíonal, me encantó el tatuaje que me realizó, quedó como yo quería", "who": "Kamila Acosta Gutierrez", "lang": "es"},
            {"text": "Encantada con el resultado, fui con una idea y salí super satisfecha.", "who": "Deborah Arguinzoni", "lang": "es"}],
     "en": [{"text": "Was my first tattoo, and very sentimental one too. Really professional and friendly service, gave his honest opinion when I asked for it and made me feel really comfortable. Final product is EXACTLY what I wanted!", "who": "Luca Cioffi", "lang": "en"}],
+}
+
+# reseñas de gente que vino de visita, para la página de viaje ("[…]" marca que la original sigue)
+REVIEWS_VIAJE = {
+    "es": [{"text": "Encontramos a Eduardo por Google ya que queríamos a alguien cerca de donde nos estábamos quedando en Buenos Aires, nos guiamos por las reseñas y las fotos y la verdad que hicimos muy bien. Tuvo flexibilidad horaria, un ambiente lindo y tranquilo. Nos hicimos un tatuaje doble con mi amiga y ambas salimos muy contentas con el resultado. Súper recomendado! […]", "who": "Jennifer Pizarro", "lang": "es"}],
+    "en": [{"text": "Eduardo is a great artist. Listens to what you want and recreates beautiful images. Has great English too which was very handy for us English speakers! He spends a lot of time perfecting his tattoos. Great experience.", "who": "April Dowdall", "lang": "en"}],
 }
 
 UI = {
